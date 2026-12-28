@@ -1,0 +1,5408 @@
+{
+  "models": {
+    "cloud.bean.account.params.CheckPasswordParams": {
+      "appType": "string",
+      "cloudPassword": "string",
+      "cloudUserName": "string"
+    },
+    "cloud.bean.account.params.CloudUserEmailParams": {
+      "email": "string",
+      "locale": "string"
+    },
+    "cloud.bean.account.params.CloudUserParams": {
+      "cloudUserName": "string",
+      "supportBindAccount": "boolean"
+    },
+    "cloud.bean.account.params.LoginV2Params": {
+      "appType": "string",
+      "appVersion": "string",
+      "cloudPassword": "string",
+      "cloudUserName": "string",
+      "platform": "string",
+      "refreshTokenNeeded": "boolean",
+      "supportBindAccount": "boolean",
+      "terminalBindCode": "string",
+      "terminalMeta": "string",
+      "terminalName": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.account.params.ModifyCloudPasswordParams": {
+      "cloudUserName": "string",
+      "locale": "string",
+      "newCloudPassword": "string",
+      "oldCloudPassword": "string"
+    },
+    "cloud.bean.account.params.RegisterV2Params": {
+      "MFAEnabled": "boolean",
+      "appType": "string",
+      "cloudPassword": "string",
+      "email": "string",
+      "enabledMFATypes": [
+        "list",
+        "integer"
+      ],
+      "locale": "string",
+      "mobile": "string",
+      "nickname": "string",
+      "productLine": "string",
+      "regionCode": "string",
+      "terminalBindEnabled": "boolean",
+      "terminalBindParams": [
+        "ref",
+        "cloud.bean.account.params.TerminalBindParam"
+      ],
+      "topicSubscription": [
+        "map",
+        "boolean"
+      ],
+      "veriCode": "string"
+    },
+    "cloud.bean.account.params.TerminalBindParam": {
+      "terminalMeta": "string",
+      "terminalName": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.account.params.TopicSubscriptionParams": {
+      "email": "string",
+      "productLine": "string"
+    },
+    "cloud.bean.account.params.UpdateAccountInfoParams": {
+      "cloudUserName": "string",
+      "countryCode": "string",
+      "nickname": "string"
+    },
+    "cloud.bean.account.params.UpdateTopicSubscriptionParams": {
+      "email": "string",
+      "productLine": "string",
+      "topicSubscription": [
+        "map",
+        "boolean"
+      ]
+    },
+    "cloud.bean.account.result.CheckPasswordV2Result": {
+      "accountApiUrl": "string",
+      "accountId": "string",
+      "appServerUrl": "string",
+      "appServerUrlV2": "string",
+      "email": "string",
+      "errorCode": "string",
+      "errorMsg": "string",
+      "failedAttempts": "integer",
+      "lockedMinutes": "integer",
+      "remainAttempts": "integer"
+    },
+    "cloud.bean.account.result.CloudUserResult": {
+      "accountId": "string",
+      "avatarUrl": "string",
+      "countryCode": "string",
+      "email": "string",
+      "isDoiCountry": "boolean",
+      "mobile": "string",
+      "nickname": "string",
+      "regTime": "string",
+      "registerType": "string",
+      "riskDetected": "integer",
+      "username": "string"
+    },
+    "cloud.bean.account.result.LoginV2Result": {
+      "MFAProcessId": "string",
+      "accountApiUrl": "string",
+      "accountId": "string",
+      "appServerUrl": "string",
+      "appServerUrlV2": "string",
+      "avatarHttpsUrl": "string",
+      "avatarUrl": "string",
+      "email": "string",
+      "errorCode": "string",
+      "errorMsg": "string",
+      "failedAttempts": "integer",
+      "lockedMinutes": "integer",
+      "mfaEmail": "string",
+      "mobile": "string",
+      "nickname": "string",
+      "refreshToken": "string",
+      "regTime": "string",
+      "regionCode": "string",
+      "registerType": "string",
+      "remainAttempts": "integer",
+      "riskDetected": "integer",
+      "supportedMFATypes": [
+        "list",
+        "integer"
+      ],
+      "token": "string",
+      "username": "string"
+    },
+    "cloud.bean.account.result.RegisterV2Result": {
+      "accountApiUrl": "string",
+      "appServerUrl": "string",
+      "appServerUrlV2": "string",
+      "errorCode": "string",
+      "errorMsg": "string"
+    },
+    "cloud.bean.account.result.TopicSubscriptionResult": {
+      "topicSubscription": [
+        "map",
+        "boolean"
+      ]
+    },
+    "cloud.bean.device.params.DeviceConfigInfoParams": {
+      "avatarNeeded": "boolean",
+      "deviceIdList": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.device.params.DeviceConfigInfoUploadParams": {
+      "cloudUserName": "string",
+      "deviceId": "string",
+      "featureInfo": "string",
+      "token": "string"
+    },
+    "cloud.bean.device.params.DeviceFeatureParams": {
+      "cloudUserName": "string",
+      "deviceIdList": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.device.params.DeviceInfoParams": {
+      "deviceId": "string"
+    },
+    "cloud.bean.device.params.DeviceListPageParams": {
+      "deviceExtensionCodeList": [
+        "list",
+        "string"
+      ],
+      "deviceType": "string",
+      "deviceTypeList": [
+        "list",
+        "string"
+      ],
+      "index": "integer",
+      "limit": "integer",
+      "protocol": "string"
+    },
+    "cloud.bean.device.params.DeviceOwnershipParams": {
+      "deviceId": "string",
+      "newOwnerAccount": "string",
+      "oldOwnerAccount": "string"
+    },
+    "cloud.bean.device.params.DeviceProvisioneeNotifyParams": {
+      "SSID": "string",
+      "networkType": "string",
+      "provisioneeDeviceId": "string"
+    },
+    "cloud.bean.device.params.DeviceUserNumberLimitParams": {
+      "deviceTypeList": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.device.params.DeviceUserParams": {
+      "deviceId": "string",
+      "ownerAccount": "string",
+      "userAccount": "string"
+    },
+    "cloud.bean.device.result.DeviceConfigInfoListResult": {
+      "deviceConfigInfo": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceConfigInfoResult"
+        ]
+      ]
+    },
+    "cloud.bean.device.result.DeviceConfigInfoResult": {
+      "avatarUrl": "string",
+      "deviceId": "string",
+      "featureInfo": "string"
+    },
+    "cloud.bean.device.result.DeviceInfoExtensionData": {
+      "deviceRegionCode": "string",
+      "ispSpec": "string"
+    },
+    "cloud.bean.device.result.DeviceInfoResult": {
+      "alias": "string",
+      "appServerUrl": "string",
+      "appServerUrlV2": "string",
+      "deviceHwVer": "string",
+      "deviceId": "string",
+      "deviceMac": "string",
+      "deviceModel": "string",
+      "deviceName": "string",
+      "deviceType": "string",
+      "extensionData": [
+        "map",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceInfoExtensionData"
+        ]
+      ],
+      "fwId": "string",
+      "fwVer": "string",
+      "hwId": "string",
+      "isSameRegion": "boolean",
+      "oemId": "string",
+      "role": "integer",
+      "status": "integer"
+    },
+    "cloud.bean.device.result.DeviceListPageResult": {
+      "currentIndex": "integer",
+      "deviceList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceInfoResult"
+        ]
+      ],
+      "totalNum": "integer"
+    },
+    "cloud.bean.device.result.DeviceNetworkAttributes": {
+      "SSID": "string",
+      "deviceId": "string",
+      "isEasyMesh": "boolean",
+      "networkEncryptionModel": "string",
+      "networkStrength": "integer",
+      "networkType": "string"
+    },
+    "cloud.bean.device.result.DeviceOwnerInfoResult": {
+      "avatarUrl": "string",
+      "bindingTime": "integer",
+      "cloudUserName": "string",
+      "nickname": "string"
+    },
+    "cloud.bean.device.result.DeviceProvisioneeInfoResult": {
+      "SSIDs": [
+        "list",
+        "string"
+      ],
+      "deviceHwVer": "string",
+      "deviceId": "string",
+      "deviceMac": "string",
+      "deviceModel": "string",
+      "deviceType": "string",
+      "networkAttributes": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceNetworkAttributes"
+        ]
+      ]
+    },
+    "cloud.bean.device.result.DeviceProvisioneeListResult": {
+      "provisionees": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceProvisioneeInfoResult"
+        ]
+      ]
+    },
+    "cloud.bean.device.result.DeviceUnbindFeatureResult": {
+      "deviceIdList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceUnbindInfoResult"
+        ]
+      ]
+    },
+    "cloud.bean.device.result.DeviceUnbindInfoResult": {
+      "deviceId": "string",
+      "errorCode": "integer"
+    },
+    "cloud.bean.device.result.DeviceUserInfoResult": {
+      "avatarUrl": "string",
+      "bindingTime": "integer",
+      "cloudUserName": "string",
+      "nickname": "string",
+      "role": "integer"
+    },
+    "cloud.bean.device.result.DeviceUserListResult": {
+      "margin": "integer",
+      "userList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceUserInfoResult"
+        ]
+      ]
+    },
+    "cloud.bean.device.result.DeviceUserNumberLimitListResult": {
+      "userNumberLimitList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.device.result.DeviceUserNumberLimitResult"
+        ]
+      ]
+    },
+    "cloud.bean.device.result.DeviceUserNumberLimitResult": {
+      "deviceType": "string",
+      "userNumberLimit": "integer"
+    },
+    "cloud.bean.firmware.params.FirmwareInfoParams": {
+      "devFwCurrentVer": "string",
+      "deviceId": "string",
+      "fwId": "string",
+      "hwId": "string",
+      "locale": "string",
+      "oemId": "string"
+    },
+    "cloud.bean.firmware.result.FirmwareInfoResult": {
+      "fwLocation": "integer",
+      "fwReleaseDate": "string",
+      "fwReleaseLog": "string",
+      "fwTitle": "string",
+      "fwType": "integer",
+      "fwUrl": "string",
+      "fwVer": "string",
+      "getFwReleaseLogUrl": "string"
+    },
+    "cloud.bean.firmware.result.FirmwareListResult": {
+      "fwList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.firmware.result.FirmwareInfoResult"
+        ]
+      ]
+    },
+    "cloud.bean.mfa.params.ChangeMfaEmailParams": {
+      "MFAEmailChangeId": "string",
+      "appType": "string",
+      "code": "string",
+      "newMFAEmail": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.params.CheckOldMfaEmailParams": {
+      "appType": "string",
+      "cloudPassword": "string",
+      "cloudUserName": "string",
+      "code": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.params.GetNewMfaEmailCodeParams": {
+      "MFAEmailChangeId": "string",
+      "appType": "string",
+      "locale": "string",
+      "newMFAEmail": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.params.MfaDisableParams": {
+      "MFAParams": [
+        "ref",
+        "cloud.bean.mfa.params.MfaDisableParams.MfaParam"
+      ],
+      "MFAType": "integer",
+      "appType": "string",
+      "cloudPassword": "string",
+      "cloudUserName": "string"
+    },
+    "cloud.bean.mfa.params.MfaDisableParams.MfaParam": {
+      "code": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.params.MfaEnableParams": {
+      "appType": "string",
+      "appVersion": "string",
+      "cloudPassword": "string",
+      "cloudUserName": "string",
+      "code": "string",
+      "enabledMFATypes": [
+        "list",
+        "integer"
+      ],
+      "terminalBindEnabled": "boolean",
+      "terminalBindParams": [
+        "ref",
+        "cloud.bean.account.params.TerminalBindParam"
+      ]
+    },
+    "cloud.bean.mfa.params.TerminalInfoListByPageParams": {
+      "index": "integer",
+      "limit": "integer",
+      "queryType": "string"
+    },
+    "cloud.bean.mfa.params.TerminalParams": {
+      "appType": "string",
+      "cloudPassword": "string",
+      "cloudUserName": "string",
+      "locale": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.params.TrustCandidateListParams": {
+      "appType": "string",
+      "cloudPassword": "string",
+      "cloudUserName": "string",
+      "terminalUUID": "string",
+      "trustedTerminalList": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.mfa.params.TrustedTerminalRemoveParams": {
+      "terminalList": [
+        "list",
+        "string"
+      ],
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.result.CandidateTerminalInfo": {
+      "appType": "string",
+      "lastLoginTimestamp": "integer",
+      "terminalMeta": "string",
+      "terminalName": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.result.CandidateTerminalInfoResult": {
+      "terminalInfoList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.mfa.result.CandidateTerminalInfo"
+        ]
+      ]
+    },
+    "cloud.bean.mfa.result.CheckOldMFAEmailResult": {
+      "MFAEmailChangeId": "string"
+    },
+    "cloud.bean.mfa.result.MfaResult": {
+      "MFAFeatureEnabled": "boolean",
+      "mfaEmail": "string",
+      "mobile": "string",
+      "supportedMFATypes": [
+        "list",
+        "integer"
+      ],
+      "terminalBound": "boolean"
+    },
+    "cloud.bean.mfa.result.TerminalInfo": {
+      "appType": "string",
+      "bindTimestamp": "integer",
+      "lastLoginIp": "string",
+      "lastLoginRegion": "string",
+      "lastLoginTimestamp": "integer",
+      "terminalBound": "boolean",
+      "terminalMeta": "string",
+      "terminalName": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.mfa.result.TerminalInfoListByPageResult": {
+      "currentIndex": "integer",
+      "terminalInfoList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.mfa.result.TerminalInfo"
+        ]
+      ],
+      "totalNum": "integer"
+    },
+    "cloud.bean.protocol.params.HelloCloudParams": {
+      "appPackageName": "string",
+      "appType": "string",
+      "tcspVer": "string",
+      "terminalUUID": "string"
+    },
+    "cloud.bean.protocol.result.HelloCloudResult": {
+      "appUrl": "string",
+      "tcspInfo": "string",
+      "tcspStatus": "integer"
+    },
+    "cloud.bean.push.EnumNotificationDirection": [
+      "enum",
+      "ASC"
+    ],
+    "cloud.bean.push.NotificationMsgBean": {
+      "attachments": "json",
+      "content": "string",
+      "impMsgReadFlag": "boolean",
+      "msgCategory": "string",
+      "msgId": "string",
+      "msgType": "string",
+      "readFlag": "boolean",
+      "time": "integer",
+      "title": "string"
+    },
+    "cloud.bean.push.SilentModeRule": {
+      "dayOfWeek": [
+        "list",
+        "integer"
+      ],
+      "endMin": "integer",
+      "excludeDevices": [
+        "list",
+        "string"
+      ],
+      "loginToken": "string",
+      "ruleId": "integer",
+      "startMin": "integer",
+      "status": "integer",
+      "zoneId": "string"
+    },
+    "cloud.bean.push.SubscribeMsgBean": {
+      "subscribeMsgType": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.push.params.SubscribeItemParams"
+        ]
+      ]
+    },
+    "cloud.bean.push.params.BadgeParams": {
+      "badge": "integer"
+    },
+    "cloud.bean.push.params.NotificationMsgIdListParams": {
+      "msgIdList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.push.params.NotificationMsgIdParams"
+        ]
+      ]
+    },
+    "cloud.bean.push.params.NotificationMsgIdParams": {
+      "msgId": "string"
+    },
+    "cloud.bean.push.params.NotificationMsgTypeListParams": {
+      "msgList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.push.params.NotificationMsgTypeParams"
+        ]
+      ]
+    },
+    "cloud.bean.push.params.NotificationMsgTypeParams": {
+      "direction": [
+        "ref",
+        "cloud.bean.push.EnumNotificationDirection"
+      ],
+      "indexTime": "integer",
+      "msgType": "string"
+    },
+    "cloud.bean.push.params.NotificationParams": {
+      "appType": "string",
+      "contentVersion": "integer",
+      "deviceToken": "string",
+      "direction": [
+        "ref",
+        "cloud.bean.push.EnumNotificationDirection"
+      ],
+      "index": "integer",
+      "indexTime": "integer",
+      "limit": "integer",
+      "locale": "string",
+      "mobileType": "string",
+      "msgTypes": [
+        "list",
+        "string"
+      ],
+      "terminalUUID": "string"
+    },
+    "cloud.bean.push.params.PushInfoParams": {
+      "appPackageName": "string",
+      "appType": "string",
+      "deviceToken": "string",
+      "locale": "string",
+      "mobileType": "string",
+      "supportNotificationMsg": "boolean",
+      "terminalUUID": "string",
+      "versionCode": "integer"
+    },
+    "cloud.bean.push.params.SilentModeGetParams": {
+      "index": "integer",
+      "loginToken": "string"
+    },
+    "cloud.bean.push.params.SubscribeItemParams": {
+      "deviceId": "string",
+      "messageTypeList": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.push.params.SubscribeMsgTypeParams": {
+      "appType": "string",
+      "deviceToken": "string"
+    },
+    "cloud.bean.push.params.UnsubscribeMsgParams": {
+      "msgTypes": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.push.result.NotificationMsgListResult": {
+      "currentIndex": "integer",
+      "hasNextPage": "boolean",
+      "notifications": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.push.NotificationMsgBean"
+        ]
+      ],
+      "objectId": "string",
+      "total": "integer"
+    },
+    "cloud.bean.push.result.SilentModeRuleListResult": {
+      "currentIndex": "integer",
+      "hasNext": "boolean",
+      "rules": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.push.SilentModeRule"
+        ]
+      ],
+      "total": "integer",
+      "zoneId": "string"
+    },
+    "cloud.bean.share.params.DeviceShareListParams": {
+      "pushExt": [
+        "ref",
+        "cloud.bean.share.params.DeviceSharePushExtParams"
+      ],
+      "shareList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.share.params.DeviceShareParams"
+        ]
+      ]
+    },
+    "cloud.bean.share.params.DeviceShareParams": {
+      "appCategory": "string",
+      "deviceId": "string",
+      "shareExpires": "integer",
+      "sharerUserName": "string"
+    },
+    "cloud.bean.share.params.DeviceSharePushExtParams": {
+      "networkName": "string"
+    },
+    "cloud.bean.share.params.ShareBlacklistParams": {
+      "index": "integer",
+      "limit": "integer"
+    },
+    "cloud.bean.share.params.ShareBlacklistUpdateParams": {
+      "blackList": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.share.result.DeviceShareListResult": {
+      "launchList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.share.result.DeviceShareResult"
+        ]
+      ]
+    },
+    "cloud.bean.share.result.DeviceShareResult": {
+      "deviceId": "string",
+      "errorCode": "integer",
+      "shareId": "string",
+      "sharerUserName": "string"
+    },
+    "cloud.bean.share.result.ShareBlacklistItemResult": {
+      "avatarUrl": "string",
+      "email": "string",
+      "mobile": "string",
+      "nickname": "string",
+      "username": "string"
+    },
+    "cloud.bean.share.result.ShareBlacklistItemUpdateResult": {
+      "cloudUserName": "string",
+      "errorCode": "integer"
+    },
+    "cloud.bean.share.result.ShareBlacklistResult": {
+      "blackList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.share.result.ShareBlacklistItemResult"
+        ]
+      ],
+      "currentIndex": "integer",
+      "total": "integer"
+    },
+    "cloud.bean.share.result.ShareBlacklistUpdateResult": {
+      "addList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.share.result.ShareBlacklistItemUpdateResult"
+        ]
+      ]
+    },
+    "cloud.bean.update.params.AppVersionParams": {
+      "appPackageName": "string",
+      "locale": "string",
+      "platform": "string"
+    },
+    "cloud.bean.update.params.AppVersionsParams": {
+      "appPackageName": "string",
+      "locale": "string",
+      "platform": "string",
+      "versionCode": "integer"
+    },
+    "cloud.bean.update.result.AppVersionResult": {
+      "appReleaseDate": "integer",
+      "appUpdateType": "integer",
+      "appUrl": "string",
+      "size": "string",
+      "versionCode": "integer",
+      "versionLog": "string",
+      "versionName": "string"
+    },
+    "cloud.bean.update.result.AppVersionsResult": {
+      "appVersions": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.update.result.AppVersionResult"
+        ]
+      ]
+    },
+    "cloud.bean.webservice.AppServiceUrlBean": {
+      "errorCode": "string",
+      "expireTimestamp": "integer",
+      "serviceId": "string",
+      "serviceUrl": "string"
+    },
+    "cloud.bean.webservice.VersionConfigBean": {
+      "httpsUrl": "string",
+      "md5": "string",
+      "name": "string",
+      "type": "string",
+      "url": "string",
+      "version": "integer"
+    },
+    "cloud.bean.webservice.params.AppServiceUrlParams": {
+      "accountId": "string",
+      "cloudUserName": "string",
+      "serviceIds": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.webservice.params.DataCollectEventBean": {
+      "ct": "integer",
+      "eid": "string",
+      "ep": [
+        "map",
+        "json"
+      ],
+      "pvi": "string",
+      "usi": "string"
+    },
+    "cloud.bean.webservice.params.DataCollectRequestParams": {
+      "accountId": "string",
+      "el": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.webservice.params.DataCollectEventBean"
+        ]
+      ],
+      "ex": [
+        "map",
+        "json"
+      ],
+      "lg": "string",
+      "sr": "string",
+      "srp": [
+        "map",
+        "json"
+      ],
+      "tz": "integer",
+      "uvi": "string"
+    },
+    "cloud.bean.webservice.params.MultiVersionConfigParams": {
+      "appType": "string",
+      "currentConfigs": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.webservice.VersionConfigBean"
+        ]
+      ],
+      "grayFieldType": "string",
+      "grayFieldValue": "string",
+      "os": "string"
+    },
+    "cloud.bean.webservice.params.ServiceStatusInfoParams": {
+      "appType": "string",
+      "os": "string",
+      "serviceStatusInfo": [
+        "list",
+        "json"
+      ],
+      "terminalUUID": "string"
+    },
+    "cloud.bean.webservice.params.WebServiceInfoParams": {
+      "serviceIds": [
+        "list",
+        "string"
+      ]
+    },
+    "cloud.bean.webservice.result.AccountAvatarResult": {
+      "avatarUrl": "string"
+    },
+    "cloud.bean.webservice.result.AppServiceUrlListResult": {
+      "serviceList": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.webservice.AppServiceUrlBean"
+        ]
+      ]
+    },
+    "cloud.bean.webservice.result.DeviceAvatarResult": {
+      "avatarUrl": "string"
+    },
+    "cloud.bean.webservice.result.MultiVersionConfigResult": {
+      "configs": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.webservice.VersionConfigBean"
+        ]
+      ]
+    },
+    "cloud.bean.webservice.result.WebServiceInfoResult": {
+      "serviceUrls": [
+        "map",
+        "string"
+      ]
+    },
+    "com.tplinkra.tplink.appserver.internal.C$AppVersionInfo": {
+      "appUpdateType": "integer",
+      "appUrl": "string",
+      "size": "string",
+      "versionCode": "integer",
+      "versionLog": "string",
+      "versionName": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.C$Device": {
+      "alias": "string",
+      "appServerUrl": "string",
+      "deviceHwVer": "string",
+      "deviceId": "string",
+      "deviceMac": "string",
+      "deviceModel": "string",
+      "deviceName": "string",
+      "deviceType": "string",
+      "fwId": "string",
+      "fwVer": "string",
+      "hwId": "string",
+      "isSameRegion": "boolean",
+      "oemId": "string",
+      "role": "integer",
+      "status": "integer"
+    },
+    "com.tplinkra.tplink.appserver.internal.C$Firmware": {
+      "fwLocation": "integer",
+      "fwReleaseDate": "string",
+      "fwReleaseLog": "string",
+      "fwReleaseLogUrl": "string",
+      "fwSecureUrl": "string",
+      "fwTitle": "string",
+      "fwType": "integer",
+      "fwVer": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.C$UserInfo": {
+      "bindingTime": "integer",
+      "cloudUserName": "string",
+      "nickname": "string",
+      "role": "integer"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetAccountInfoReq": {
+      "cloudUserName": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetAccountInfoRes": {
+      "email": "string",
+      "nickname": "string",
+      "phone": "string",
+      "regTime": "string",
+      "username": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetAppVersionsReq": {
+      "appPackageName": "string",
+      "locale": "string",
+      "platform": "string",
+      "versionCode": "integer"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetAppVersionsRes": {
+      "appVersions": [
+        "list",
+        [
+          "ref",
+          "com.tplinkra.tplink.appserver.internal.C$AppVersionInfo"
+        ]
+      ]
+    },
+    "com.tplinkra.tplink.appserver.internal.GetCloudAccountStatusReq": {
+      "cloudUserName": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetCloudAccountStatusRes": {
+      "status": "integer"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetDeviceInfoReq": {
+      "deviceId": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetDeviceInfoRes": {
+      "alias": "string",
+      "appServerUrl": "string",
+      "deviceHwVer": "string",
+      "deviceId": "string",
+      "deviceMac": "string",
+      "deviceModel": "string",
+      "deviceName": "string",
+      "deviceType": "string",
+      "fwId": "string",
+      "fwVer": "string",
+      "hwId": "string",
+      "isSameRegion": "boolean",
+      "oemId": "string",
+      "role": "integer",
+      "status": "integer"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetDeviceListReq": {
+      "deviceType": "string",
+      "protocol": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetDeviceListRes": {
+      "deviceList": [
+        "list",
+        [
+          "ref",
+          "com.tplinkra.tplink.appserver.internal.C$Device"
+        ]
+      ]
+    },
+    "com.tplinkra.tplink.appserver.internal.GetDeviceUserInfoReq": {
+      "deviceId": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetDeviceUserInfoRes": {
+      "margin": "integer",
+      "userList": [
+        "list",
+        [
+          "ref",
+          "com.tplinkra.tplink.appserver.internal.C$UserInfo"
+        ]
+      ]
+    },
+    "com.tplinkra.tplink.appserver.internal.GetIntlFwListReq": {
+      "currentFwVer": "string",
+      "deviceId": "string",
+      "fwId": "string",
+      "hwId": "string",
+      "locale": "string",
+      "oemId": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetIntlFwListRes": {
+      "fwList": [
+        "list",
+        [
+          "ref",
+          "com.tplinkra.tplink.appserver.internal.C$Firmware"
+        ]
+      ]
+    },
+    "com.tplinkra.tplink.appserver.internal.GetIntlFwVersionsReq": {
+      "devFwCurrentVer": "string",
+      "deviceId": "string",
+      "fwId": "string",
+      "hwId": "string",
+      "locale": "string",
+      "oemId": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetIntlFwVersionsRes": {
+      "fwVersions": [
+        "list",
+        [
+          "ref",
+          "com.tplinkra.tplink.appserver.internal.C$Firmware"
+        ]
+      ]
+    },
+    "com.tplinkra.tplink.appserver.internal.GetNewestAppVersionReq": {
+      "appPackageName": "string",
+      "locale": "string",
+      "platform": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetNewestAppVersionRes": {
+      "appUpdateType": "integer",
+      "appUrl": "string",
+      "size": "string",
+      "versionCode": "integer",
+      "versionLog": "string",
+      "versionName": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetNoticeReq": {},
+    "com.tplinkra.tplink.appserver.internal.GetNoticeRes": {
+      "href": "string",
+      "show": "integer",
+      "upgradeLevel": "integer"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetSubscribeMsgTypeReq": {
+      "appType": "string",
+      "deviceToken": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.GetSubscribeMsgTypeRes": {
+      "subscribeMsgType": [
+        "list",
+        "string"
+      ]
+    },
+    "com.tplinkra.tplink.appserver.internal.HelloCloudReq": {
+      "appPackageName": "string",
+      "appType": "string",
+      "tcspVer": "string",
+      "terminalUUID": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.HelloCloudRes": {
+      "appUrl": "string",
+      "tcspInfo": "string",
+      "tcspStatus": "integer"
+    },
+    "com.tplinkra.tplink.appserver.internal.PassthroughReq": {
+      "deviceId": "string",
+      "requestData": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.PassthroughRes": {
+      "responseData": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.RefreshTokenReq": {
+      "appType": "string",
+      "refreshToken": "string",
+      "terminalUUID": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.RefreshTokenRes": {
+      "token": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.RegisterReq": {
+      "cloudPassword": "string",
+      "email": "string",
+      "locale": "string",
+      "nickname": "string",
+      "username": "string"
+    },
+    "com.tplinkra.tplink.appserver.internal.RegisterRes": {
+      "appUrl": "string",
+      "tcspInfo": "string",
+      "tcspStatus": "integer"
+    },
+    "iot.cloud.bean.account.params.AccountCommonConfigParams": {
+      "homeAssistantCompatibility": "string"
+    },
+    "iot.cloud.bean.account.result.AccountCommonConfigResult": {
+      "homeAssistantCompatibility": "string"
+    },
+    "iot.cloud.bean.aclauth.params.AuthOtherBrandOnboardingParams": {
+      "thingNames": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.cloud.bean.aclauth.result.AclAuthResult": {
+      "code": "integer",
+      "message": "string",
+      "timestamp": "integer"
+    },
+    "iot.cloud.bean.aclauth.result.AclAuthStatusResult": {
+      "status": "integer",
+      "timestamp": "integer"
+    },
+    "iot.cloud.bean.aclauth.result.OtherAppThingsResult": {
+      "thingNames": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.cloud.bean.auth.params.AuthParams": {
+      "appType": "string",
+      "terminalUUID": "string",
+      "token": "string"
+    },
+    "iot.cloud.bean.auth.result.AuthResult": {
+      "expireTimeMillis": "integer",
+      "jwt": "string",
+      "jwtExpiresIn": "integer"
+    },
+    "iot.cloud.bean.auth.result.ServerInfoResult": {
+      "appServerUrl": "string",
+      "cloudGatewayUrl": "string",
+      "securityServerUrl": "string",
+      "subsubscriptionServerUrl": "string",
+      "subsubscriptionServerUrlV2": "string"
+    },
+    "iot.cloud.bean.billing.common.Product": {
+      "productId": "string",
+      "productType": "integer"
+    },
+    "iot.cloud.bean.billing.params.ReceiptParams": {
+      "accountId": "string",
+      "platform": "string",
+      "purchaseData": [
+        "ref",
+        "iot.cloud.bean.billing.params.ReceiptParams.PurchaseData"
+      ]
+    },
+    "iot.cloud.bean.billing.params.ReceiptParams.PurchaseData": {
+      "packageName": "string",
+      "productId": "string",
+      "purchaseToken": "string"
+    },
+    "iot.cloud.bean.billing.result.JudgeReceiptResult": {
+      "status": "integer"
+    },
+    "iot.cloud.bean.billing.result.ProductListResult": {
+      "productList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.billing.common.Product"
+        ]
+      ]
+    },
+    "iot.cloud.bean.billing.result.VerifyReceiptResult": {
+      "orderId": "string",
+      "status": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.common.CloudVideo": {
+      "createdTime": "integer",
+      "eventLocalTime": "string",
+      "image": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.CloudVideoThumbnail"
+        ]
+      ],
+      "uuid": "string",
+      "video": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.PartCloudVideo"
+        ]
+      ]
+    },
+    "iot.cloud.bean.cloudvideo.common.CloudVideoDevice": {
+      "alias": "string",
+      "appServerUrl": "string",
+      "deviceId": "string",
+      "deviceMac": "string",
+      "deviceModel": "string",
+      "deviceName": "string",
+      "deviceType": "string",
+      "fwVerNum": "integer",
+      "hwId": "string",
+      "hwVer": "string",
+      "oemId": "string",
+      "regionFlag": "integer",
+      "role": "integer",
+      "sameRegion": "boolean",
+      "status": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.common.CloudVideoThumbnail": {
+      "length": "integer",
+      "startOffset": "integer",
+      "uri": "string"
+    },
+    "iot.cloud.bean.cloudvideo.common.DowngradeHandled": {
+      "deviceRemovalTime": "integer",
+      "newDeviceNum": "integer",
+      "removedDeviceList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.RemovedDevice"
+        ]
+      ],
+      "subscriptionId": "string"
+    },
+    "iot.cloud.bean.cloudvideo.common.DowngradeToHandle": {
+      "downgradeTimestamp": "integer",
+      "newDeviceNum": "integer",
+      "subscriptionId": "string"
+    },
+    "iot.cloud.bean.cloudvideo.common.HasVideoTime": {
+      "deviceLocalTime": "string",
+      "utcTime": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.common.ModelInfo": {
+      "hwId": "string",
+      "oemId": "string"
+    },
+    "iot.cloud.bean.cloudvideo.common.OrderInfo": {
+      "accountId": "string",
+      "autoRenew": "boolean",
+      "endTime": "integer",
+      "gracePeriod": "integer",
+      "id": "string",
+      "orderCreatedTime": "integer",
+      "orderPlatform": "string",
+      "product": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.common.ProductInfo"
+      ],
+      "startTime": "integer",
+      "status": "string",
+      "trial": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.common.PartCloudVideo": {
+      "duration": "integer",
+      "m3u8": "string",
+      "startTimestamp": "integer",
+      "uri": "string",
+      "uriExpiresAt": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.common.ProductInfo": {
+      "extraData": "string",
+      "productDescription": "string",
+      "productId": "string",
+      "productName": "string"
+    },
+    "iot.cloud.bean.cloudvideo.common.RemovedDevice": {
+      "deviceId": "string"
+    },
+    "iot.cloud.bean.cloudvideo.params.CloudVideoEvent": {
+      "deviceId": "string",
+      "id": "string",
+      "source": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.params.CloudVideoShareParam": {
+      "events": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.params.CloudVideoEvent"
+        ]
+      ],
+      "expireTtlSeconds": "integer",
+      "password": "string"
+    },
+    "iot.cloud.bean.cloudvideo.params.DeviceVideoParams": {
+      "deviceId": "string",
+      "uuid": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.cloud.bean.cloudvideo.params.ModifySharePasswordParam": {
+      "password": "string",
+      "sharingId": "string"
+    },
+    "iot.cloud.bean.cloudvideo.params.UnbindDeviceParams": {
+      "unbindDeviceIdList": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.cloud.bean.cloudvideo.result.CloudVideoPageListResult<[\"ref\",\"iot.cloud.bean.cloudvideo.common.CloudVideo\"]>": {
+      "deviceId": "string",
+      "index": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.CloudVideo"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.result.CloudVideoPageListResult<[\"ref\",\"libiotcloud.bean.cloudvideo.CloudVideoV2\"]>": {
+      "deviceId": "string",
+      "index": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.CloudVideoV2"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.result.CloudVideoShareResult": {
+      "expireTtlSeconds": "integer",
+      "password": "string",
+      "sharingId": "string",
+      "url": "string"
+    },
+    "iot.cloud.bean.cloudvideo.result.CountryCodeListResult": {
+      "countryCodeList": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.cloud.bean.cloudvideo.result.DeviceOrderListResult<[\"ref\",\"libiotcloud.bean.cloudvideo.DeviceCloudProductV2\"]>": {
+      "deviceList": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.DeviceCloudProductV2"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.result.DeviceVideoDateResult<[\"ref\",\"iot.cloud.bean.cloudvideo.common.HasVideoTime\"]>": {
+      "dateList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.HasVideoTime"
+        ]
+      ]
+    },
+    "iot.cloud.bean.cloudvideo.result.DowngradeInfoResult": {
+      "downgradeHandled": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.common.DowngradeHandled"
+      ],
+      "downgradeToHandle": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.common.DowngradeToHandle"
+      ]
+    },
+    "iot.cloud.bean.cloudvideo.result.ModelListResult": {
+      "modelList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.ModelInfo"
+        ]
+      ]
+    },
+    "iot.cloud.bean.cloudvideo.result.ModifyShareCodeResult": {
+      "password": "string"
+    },
+    "iot.cloud.bean.cloudvideo.result.OrderPageListResult<[\"ref\",\"iot.cloud.bean.cloudvideo.common.OrderInfo\"]>": {
+      "orderList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.OrderInfo"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.cloudvideo.result.TapoCareUrlResult": {
+      "url": "string"
+    },
+    "iot.cloud.bean.cloudvideo.result.TrialResult": {
+      "endTime": "integer",
+      "remainTime": "integer",
+      "status": "string"
+    },
+    "iot.cloud.bean.common.AsyncResult": {
+      "code": "integer",
+      "data": "json",
+      "message": "string",
+      "requestId": "string"
+    },
+    "iot.cloud.bean.common.IoTRequestBody<\"json\">": {
+      "method": "string",
+      "params": "json"
+    },
+    "iot.cloud.bean.common.PageListResult<\"json\">": {
+      "data": [
+        "list",
+        "json"
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.common.PageListResult<[\"ref\",\"iot.cloud.bean.smart.common.Place\"]>": {
+      "data": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.smart.common.Place"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.common.PageListResult<[\"ref\",\"iot.cloud.bean.thing.common.ThingInfo\"]>": {
+      "data": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.common.ThingInfo"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.family.params.ThingFamilyParams": {
+      "familyId": "string",
+      "roomId": "string",
+      "thingNames": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.cloud.bean.kasadatamigration.MigrationParams": {
+      "trait": "string"
+    },
+    "iot.cloud.bean.kasadatamigration.MigrationResult": {
+      "status": "integer",
+      "timestamp": "integer"
+    },
+    "iot.cloud.bean.push.params.IoTSubscribeMsgParams": {
+      "subscribeMsgType": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.push.params.SubscribeItemParams"
+        ]
+      ],
+      "subscribeMsgTypeForSub": [
+        "list",
+        [
+          "ref",
+          "cloud.bean.push.params.SubscribeItemParams"
+        ]
+      ]
+    },
+    "iot.cloud.bean.regioncode.params.RegionCodeParams": {
+      "newRegionCode": "string"
+    },
+    "iot.cloud.bean.regioncode.result.ModifyRegionResult": {
+      "code": "integer",
+      "message": "string"
+    },
+    "iot.cloud.bean.regioncode.result.RegionCodeStatusResult": {
+      "conflict": "boolean",
+      "modify": "boolean",
+      "regionCode": "string"
+    },
+    "iot.cloud.bean.robot.SignedUrl": {
+      "md5": "string",
+      "url": "string",
+      "urlExpiresAt": "integer"
+    },
+    "iot.cloud.bean.robot.VoicePackage": {
+      "avatarUrl": "string",
+      "id": "string",
+      "name": "string",
+      "title": "string"
+    },
+    "iot.cloud.bean.robot.VoicePackages": {
+      "data": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.robot.VoicePackage"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.cloud.bean.share.params.DeviceUserRoleListParams": {
+      "things": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.share.params.DeviceUserRoleParams"
+        ]
+      ],
+      "userAccount": "string"
+    },
+    "iot.cloud.bean.share.params.DeviceUserRoleParams": {
+      "isSubThing": "boolean",
+      "thingName": "string"
+    },
+    "iot.cloud.bean.smart.common.GeofencingStatus": {
+      "status": "integer"
+    },
+    "iot.cloud.bean.smart.common.Place": {
+      "latitude": "integer",
+      "longitude": "integer",
+      "name": "string",
+      "placeId": "string",
+      "radix": "integer",
+      "version": "string"
+    },
+    "iot.cloud.bean.smart.common.TerminalEvent": {
+      "eventId": "string",
+      "name": "string",
+      "params": [
+        "ref",
+        "iot.cloud.bean.smart.common.TerminalEventParams"
+      ],
+      "source": "string",
+      "timestamp": "integer",
+      "version": "integer"
+    },
+    "iot.cloud.bean.smart.common.TerminalEventParams": {
+      "placeId": "string",
+      "terminalActionTypeEnum": "string",
+      "terminalId": "string"
+    },
+    "iot.cloud.bean.thing.common.SubThingCategoryBean": {
+      "category": "string"
+    },
+    "iot.cloud.bean.thing.common.ThingInfo": {
+      "appServerUrl": "string",
+      "appServerUrlV2": "string",
+      "avatarUrl": "string",
+      "category": "string",
+      "cloudGatewayUrl": "string",
+      "cloudGatewayUrlV2": "string",
+      "commonDevice": "boolean",
+      "crossRegion": "boolean",
+      "deviceName": "string",
+      "deviceType": "string",
+      "edgeThingName": "string",
+      "familyId": "string",
+      "fwId": "string",
+      "fwVer": "string",
+      "hwId": "string",
+      "hwVer": "string",
+      "isSubThing": "boolean",
+      "mac": "string",
+      "model": "string",
+      "newCloudGatewayUrl": "string",
+      "newCloudGatewayUrlV2": "string",
+      "nickname": "string",
+      "oemId": "string",
+      "onboardingTime": "integer",
+      "originalThingName": "string",
+      "pcAppServerUrl": "string",
+      "pcAppServerUrlV2": "string",
+      "position": "integer",
+      "region": "string",
+      "role": "integer",
+      "roomId": "string",
+      "slotNumber": "integer",
+      "status": "integer",
+      "thingModelId": "string",
+      "thingName": "string"
+    },
+    "iot.cloud.bean.thing.common.ThingRuleGuardMode": {
+      "alarm_time": [
+        "map",
+        "json"
+      ],
+      "alarm_type": "string",
+      "alarm_volume": "string",
+      "device_id_list": [
+        "list",
+        "string"
+      ],
+      "id": "string"
+    },
+    "iot.cloud.bean.thing.common.ThingRuleLightEffect": {
+      "change_mode": "string",
+      "change_time": "integer",
+      "color_status_list": "json",
+      "id": "string",
+      "scene_name": "string"
+    },
+    "iot.cloud.bean.thing.common.ThingRuleMusicRhythmMode": {
+      "config": "json",
+      "mode": "string"
+    },
+    "iot.cloud.bean.thing.params.SubThingAddListParams": {
+      "child_device_list": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.params.SubThingAddParams"
+        ]
+      ]
+    },
+    "iot.cloud.bean.thing.params.SubThingAddParams": {
+      "category": "string",
+      "device_id": "string"
+    },
+    "iot.cloud.bean.thing.params.SubThingCategoryScanParams": {
+      "scan_list": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.common.SubThingCategoryBean"
+        ]
+      ]
+    },
+    "iot.cloud.bean.thing.params.SubThingQuickSetupInfoListParams": {
+      "dataList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.params.SubThingQuickSetupInfoParams"
+        ]
+      ]
+    },
+    "iot.cloud.bean.thing.params.SubThingQuickSetupInfoParams": {
+      "device_id": "string",
+      "requestData": "json"
+    },
+    "iot.cloud.bean.thing.params.ThingBatchUnbindParams": {
+      "thingNames": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.cloud.bean.thing.params.ThingHistoryDataReportParams": {
+      "emailAddress": "string",
+      "endTimestamp": "integer",
+      "interval": "integer",
+      "lang": "string",
+      "startTimestamp": "integer"
+    },
+    "iot.cloud.bean.thing.params.ThingLightingEffectParams": {
+      "effect": "json"
+    },
+    "iot.cloud.bean.thing.params.ThingServiceParams": {
+      "inputParams": "json",
+      "serviceId": "string"
+    },
+    "iot.cloud.bean.thing.result.DesiredStates": {
+      "frost_protection_on": "boolean",
+      "target_temp": "integer",
+      "target_temp_float": "integer",
+      "temp_unit": "string"
+    },
+    "iot.cloud.bean.thing.result.DetailReports": {
+      "reportList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.result.Report"
+        ]
+      ],
+      "startIndex": "integer",
+      "sum": "integer",
+      "timestamp": "number"
+    },
+    "iot.cloud.bean.thing.result.DetailReportsResult": {
+      "data": [
+        "ref",
+        "iot.cloud.bean.thing.result.DetailReports"
+      ],
+      "timestamp": "integer"
+    },
+    "iot.cloud.bean.thing.result.EditSchedule": {
+      "id": "string",
+      "rule_list": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.result.Rule"
+        ]
+      ],
+      "schedule_mode": "string"
+    },
+    "iot.cloud.bean.thing.result.OverallReport": {
+      "heating": "integer",
+      "index": "integer",
+      "windowOpenExist": "boolean"
+    },
+    "iot.cloud.bean.thing.result.OverallReports": {
+      "reportList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.result.OverallReport"
+        ]
+      ],
+      "startIndex": "integer",
+      "sum": "integer"
+    },
+    "iot.cloud.bean.thing.result.OverallReportsResult": {
+      "data": [
+        "ref",
+        "iot.cloud.bean.thing.result.OverallReports"
+      ],
+      "timestamp": "integer"
+    },
+    "iot.cloud.bean.thing.result.Report": {
+      "eventList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.result.Temp"
+        ]
+      ],
+      "index": "integer",
+      "tempList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.result.Temp"
+        ]
+      ]
+    },
+    "iot.cloud.bean.thing.result.Rule": {
+      "desired_states": [
+        "ref",
+        "iot.cloud.bean.thing.result.DesiredStates"
+      ],
+      "end_min": "integer",
+      "start_min": "integer"
+    },
+    "iot.cloud.bean.thing.result.SubThingSettingResult": {
+      "error_code": "integer",
+      "result": "json"
+    },
+    "iot.cloud.bean.thing.result.SubThingSettingResultListResult": {
+      "resultList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.result.SubThingSettingResult"
+        ]
+      ]
+    },
+    "iot.cloud.bean.thing.result.Temp": {
+      "deviceState": [
+        "list",
+        "string"
+      ],
+      "insideTemp": "number",
+      "targetTemp": "number",
+      "timestamp": "integer"
+    },
+    "iot.cloud.bean.thing.result.ThingBatchUnbindResult": {
+      "errorCode": "integer",
+      "thingName": "string"
+    },
+    "iot.cloud.bean.thing.result.ThingHistoryDataReportResult": {
+      "code": "integer",
+      "data": "string",
+      "message": "string"
+    },
+    "iot.cloud.bean.thing.result.ThingHistoryDataResult": {
+      "data": "json",
+      "timestamp": "integer"
+    },
+    "iot.cloud.bean.thing.result.ThingPanoramaViewResult": {
+      "angle": "integer",
+      "url": "string",
+      "urlExpiresAt": "integer"
+    },
+    "iot.cloud.bean.thing.result.ThingRuleUpdateResult": {
+      "conflict_id": "string",
+      "end_min": "integer",
+      "id": "string",
+      "start_min": "integer"
+    },
+    "iot.cloud.bean.thing.result.ThingServiceResult": {
+      "requestId": "string"
+    },
+    "iot.cloud.bean.thing.result.ThingServiceSyncResult": {
+      "outputParams": "json"
+    },
+    "iot.dailysummary.network.bean.common.DeleteSummaryInfo": {
+      "date": "string",
+      "uuidList": [
+        "list",
+        "string"
+      ]
+    },
+    "iot.dailysummary.network.bean.common.Summary": {
+      "clipSize": "integer",
+      "date": "string",
+      "duration": "integer",
+      "eventId": "string",
+      "image": [
+        "ref",
+        "iot.dailysummary.network.bean.common.SummaryImage"
+      ],
+      "status": "integer",
+      "strategy": "string",
+      "uuid": "string",
+      "video": [
+        "ref",
+        "iot.dailysummary.network.bean.common.SummaryVideo"
+      ]
+    },
+    "iot.dailysummary.network.bean.common.SummaryCanaryEnable": {
+      "canaryEnable": "boolean"
+    },
+    "iot.dailysummary.network.bean.common.SummaryClip": {
+      "createdTime": "integer",
+      "eventLocalTime": "string",
+      "image": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.common.SummaryImage"
+        ]
+      ],
+      "splitPoint": "integer",
+      "uuid": "string",
+      "video": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.common.SummaryClipVideo"
+        ]
+      ]
+    },
+    "iot.dailysummary.network.bean.common.SummaryClipVideo": {
+      "decryptionInfo": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.DecryptionInfo"
+      ],
+      "duration": "integer",
+      "encryptionMethod": "string",
+      "m3u8": "string",
+      "startTimestamp": "integer",
+      "uri": "string",
+      "uriExpiresAt": "integer"
+    },
+    "iot.dailysummary.network.bean.common.SummaryConfig": {
+      "auto": "boolean",
+      "deviceId": "string",
+      "notify": "boolean",
+      "strategy": "string",
+      "timezone": "string"
+    },
+    "iot.dailysummary.network.bean.common.SummaryImage": {
+      "decryptionInfo": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.DecryptionInfo"
+      ],
+      "encryptionMethod": "string",
+      "length": "integer",
+      "startOffset": "integer",
+      "uri": "string",
+      "uriExpiresAt": "integer"
+    },
+    "iot.dailysummary.network.bean.common.SummaryVideo": {
+      "decryptionInfo": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.DecryptionInfo"
+      ],
+      "duration": "integer",
+      "encryptionMethod": "string",
+      "m3u8": "string",
+      "resolution": "string",
+      "uri": "string",
+      "uriExpiresAt": "integer"
+    },
+    "iot.dailysummary.network.bean.params.CancelCreateSummaryParams": {
+      "deviceId": "string",
+      "eventId": "string"
+    },
+    "iot.dailysummary.network.bean.params.CreateSummaryParams": {
+      "date": "string",
+      "deviceId": "string"
+    },
+    "iot.dailysummary.network.bean.params.DeleteSummaryParams": {
+      "dateList": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.common.DeleteSummaryInfo"
+        ]
+      ],
+      "deviceId": "string"
+    },
+    "iot.dailysummary.network.bean.params.SummaryCreateEventParams": {
+      "date": "string",
+      "eventId": "string"
+    },
+    "iot.dailysummary.network.bean.params.SummaryCreateProgressParams": {
+      "dateEventIdList": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.params.SummaryCreateEventParams"
+        ]
+      ],
+      "deviceId": "string"
+    },
+    "iot.dailysummary.network.bean.result.RecentSummaryListResult": {
+      "dateList": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.result.SummaryResult"
+        ]
+      ]
+    },
+    "iot.dailysummary.network.bean.result.SummaryClipInfoResult": {
+      "clipList": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.common.SummaryClip"
+        ]
+      ],
+      "clipSize": "integer",
+      "date": "string",
+      "duration": "integer",
+      "status": "integer",
+      "uuid": "string"
+    },
+    "iot.dailysummary.network.bean.result.SummaryEventIdResult": {
+      "eventId": "string"
+    },
+    "iot.dailysummary.network.bean.result.SummaryListCreateResult": {
+      "summaryList": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.common.Summary"
+        ]
+      ]
+    },
+    "iot.dailysummary.network.bean.result.SummaryListResult": {
+      "dateList": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.result.SummaryResult"
+        ]
+      ],
+      "page": "integer",
+      "pageSize": "integer",
+      "total": "integer"
+    },
+    "iot.dailysummary.network.bean.result.SummaryResult": {
+      "date": "string",
+      "summaryList": [
+        "list",
+        [
+          "ref",
+          "iot.dailysummary.network.bean.common.Summary"
+        ]
+      ]
+    },
+    "iot.dailysummary.network.bean.result.SummarySupportResult": {
+      "deviceSupport": "boolean",
+      "deviceUpgrade": "boolean",
+      "summaryFeatureEnable": "boolean",
+      "summaryInit": "boolean",
+      "summaryPrivacyStatus": "integer"
+    },
+    "iot.privacypolicy.network.bean.common.AgreementStatus": {
+      "privacyCode": "integer",
+      "status": "integer"
+    },
+    "iot.privacypolicy.network.bean.params.PrivacyCodeParams": {
+      "privacyCodes": [
+        "list",
+        "integer"
+      ]
+    },
+    "iot.privacypolicy.network.bean.params.UpdateAgreementParams": {
+      "agree": "boolean",
+      "privacyCode": "integer"
+    },
+    "iot.privacypolicy.network.bean.result.AgreementStatusListResult": {
+      "statusList": [
+        "list",
+        [
+          "ref",
+          "iot.privacypolicy.network.bean.common.AgreementStatus"
+        ]
+      ]
+    },
+    "iot.tapocarenotification.network.bean.params.UpdateNotificationStatusParams": {
+      "enable": "boolean",
+      "type": "integer"
+    },
+    "iot.weeklyreport.network.bean.params.WeeklyReportTimezoneParams": {
+      "timezone": "string"
+    },
+    "iot.weeklyreport.network.bean.result.WeeklyReport": {
+      "data": [
+        "list",
+        "string"
+      ],
+      "page": "string",
+      "pageSize": "string",
+      "total": "string"
+    },
+    "libiotcloud.bean.cloudvideo.CloudVideoDevicesResultV2": {
+      "deviceList": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.cloudvideo.common.CloudVideoDevice"
+        ]
+      ]
+    },
+    "libiotcloud.bean.cloudvideo.CloudVideoThumbnailSecure": {
+      "decryptionInfo": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.DecryptionInfo"
+      ],
+      "encryptionMethod": "string",
+      "length": "integer",
+      "startOffset": "integer",
+      "uri": "string"
+    },
+    "libiotcloud.bean.cloudvideo.CloudVideoV2": {
+      "createdTime": "integer",
+      "eventLocalTime": "string",
+      "eventTypeList": [
+        "list",
+        "string"
+      ],
+      "image": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.CloudVideoThumbnailSecure"
+        ]
+      ],
+      "uuid": "string",
+      "video": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.PartCloudVideoSecure"
+        ]
+      ]
+    },
+    "libiotcloud.bean.cloudvideo.CountryCodeListResultV2": {
+      "featureReleaseCountriesList": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.ReleaseCountryFeature"
+        ]
+      ]
+    },
+    "libiotcloud.bean.cloudvideo.DecryptionInfo": {
+      "iv": "string",
+      "key": "string",
+      "keyUri": "string"
+    },
+    "libiotcloud.bean.cloudvideo.DeviceCloudProductV2": {
+      "autoRenew": "boolean",
+      "deviceId": "string",
+      "endTime": "integer",
+      "featureList": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.Feature"
+        ]
+      ],
+      "features": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.Feature"
+        ]
+      ],
+      "gracePeriod": "integer",
+      "orderId": "string",
+      "orderPlatform": "string",
+      "productCategory": "string",
+      "productDescription": "string",
+      "productId": "string",
+      "productName": "string",
+      "status": "string",
+      "subscriptionCloudType": "string",
+      "timestamp": "integer",
+      "trial": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.TrialResult"
+      ],
+      "trialQualified": "boolean"
+    },
+    "libiotcloud.bean.cloudvideo.DeviceIdListResultV2": {
+      "supportedDeviceList": [
+        "list",
+        [
+          "ref",
+          "libiotcloud.bean.cloudvideo.DeviceIdListResultV2.DeviceParams"
+        ]
+      ]
+    },
+    "libiotcloud.bean.cloudvideo.DeviceIdListResultV2.DeviceParams": {
+      "deviceId": "string",
+      "deviceType": "string"
+    },
+    "libiotcloud.bean.cloudvideo.Feature": {
+      "id": "string"
+    },
+    "libiotcloud.bean.cloudvideo.PartCloudVideoSecure": {
+      "decryptionInfo": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.DecryptionInfo"
+      ],
+      "duration": "integer",
+      "encryptionMethod": "string",
+      "m3u8": "string",
+      "resolution": "string",
+      "startTimestamp": "integer",
+      "uri": "string",
+      "uriExpiresAt": "integer"
+    },
+    "libiotcloud.bean.cloudvideo.ReleaseCountryFeature": {
+      "countryCodeList": [
+        "list",
+        "string"
+      ],
+      "featureName": "string"
+    },
+    "libiotcloud.bean.cloudvideo.TrialParamsV2": {
+      "deviceId": "string",
+      "deviceType": "string"
+    },
+    "libtpgoogleassistant.bean.params.AuthCodeParams": {
+      "clientIdInternal": "string",
+      "token": "string"
+    },
+    "libtpgoogleassistant.bean.result.AuthCodeResult": {
+      "authCode": "string"
+    },
+    "libtpgoogleassistant.bean.result.AuthResult<[\"ref\",\"libtpgoogleassistant.bean.result.AuthCodeResult\"]>": {
+      "error_code": "integer",
+      "msg": "string",
+      "result": [
+        "ref",
+        "libtpgoogleassistant.bean.result.AuthCodeResult"
+      ]
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.BannerMaterial": {
+      "deepLinkUrl": "string",
+      "filePath": "string",
+      "imageDescription": "string",
+      "imageHash": "string",
+      "imageUrl": "string",
+      "jumpUrl": "string",
+      "jumpWebpage": "boolean",
+      "materialId": "string",
+      "priority": "integer",
+      "sequence": "integer",
+      "version": "integer",
+      "webpageUrl": "string"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.CanaryUserInfo": {
+      "isCanaryUser": "boolean",
+      "lastAppEvent": "string",
+      "lastCloudEvent": "string",
+      "rollbackable": "boolean",
+      "serviceId": "string"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.CanaryUserStatus": {
+      "result": [
+        "list",
+        [
+          "ref",
+          "libtpinappmessaging.cloud.nbu.bean.iam.CanaryUserInfo"
+        ]
+      ]
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.Event": {
+      "accountId": "string",
+      "appType": "string",
+      "materialId": "string",
+      "os": "string",
+      "taskId": "string",
+      "type": "string",
+      "unixTimestampUtc": "integer"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.HitTask": {
+      "pushType": "string",
+      "taskList": [
+        "list",
+        [
+          "ref",
+          "libtpinappmessaging.cloud.nbu.bean.iam.Task"
+        ]
+      ]
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.Material": {
+      "deepLinkUrl": "string",
+      "imageDescription": "string",
+      "imageHash": "string",
+      "imageUrl": "string",
+      "webpageUrl": "string"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.MaterialsResult": {
+      "hitTaskList": [
+        "list",
+        [
+          "ref",
+          "libtpinappmessaging.cloud.nbu.bean.iam.HitTask"
+        ]
+      ]
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.RatingContext": {
+      "satisfiedContent": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.RatingContext.SatisfiedContent"
+      ],
+      "template": "string",
+      "title": "string",
+      "unsatisfiedContent": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.RatingContext.SatisfiedContent"
+      ]
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.RatingContext.SatisfiedContent": {
+      "enableCustomEditing": "boolean",
+      "hasSubTitle": "boolean",
+      "placeHolder": "string",
+      "ratingOptions": [
+        "list",
+        "string"
+      ],
+      "subTitle": "string",
+      "userAttitude": "string"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.ShowedTaskParams": {
+      "accountId": "string",
+      "taskId": "string"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.ShowedTaskResult": {
+      "show": "boolean"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.Task": {
+      "businessType": "string",
+      "endTime": "integer",
+      "material": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.Material"
+      ],
+      "materialId": "string",
+      "materialList": [
+        "list",
+        [
+          "ref",
+          "libtpinappmessaging.cloud.nbu.bean.iam.BannerMaterial"
+        ]
+      ],
+      "pageList": [
+        "list",
+        "string"
+      ],
+      "priority": "integer",
+      "ratingContext": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.RatingContext"
+      ],
+      "show": "boolean",
+      "startTime": "integer",
+      "taskId": "string"
+    },
+    "libtpinappmessaging.cloud.nbu.bean.iam.TokenInfo": {
+      "token": "string",
+      "ttl": "integer"
+    },
+    "libtpnetwork.libwss.bean.params.SkillActiveParams": {
+      "amznAuthCode": "string",
+      "code": "string",
+      "error": "string",
+      "scope": "string",
+      "state": "string"
+    },
+    "libtpnetwork.libwss.bean.result.AppToAppLinkStatusResult": {
+      "appToAppLinking": [
+        "ref",
+        "libtpnetwork.libwss.bean.result.AppToAppLinkStatusResult.AppToAppLinking"
+      ],
+      "authorizationUrl": "string",
+      "linkStatus": "boolean"
+    },
+    "libtpnetwork.libwss.bean.result.AppToAppLinkStatusResult.AppToAppLinking": {
+      "android": [
+        "ref",
+        "libtpnetwork.libwss.bean.result.AppToAppLinkStatusResult.AppToAppLinking.Platform"
+      ],
+      "ios": [
+        "ref",
+        "libtpnetwork.libwss.bean.result.AppToAppLinkStatusResult.AppToAppLinking.Platform"
+      ]
+    },
+    "libtpnetwork.libwss.bean.result.AppToAppLinkStatusResult.AppToAppLinking.Platform": {
+      "appToAppLinkingUrl": "string"
+    },
+    "libtpnetwork.libwss.bean.result.GoogleAssistantLinkInfoResult": {
+      "isLinked": "boolean"
+    },
+    "nbu.bean.cert.CertificateResult<[\"ref\",\"nbu.bean.cert.NocCertificateResult\"]>": {
+      "code": "integer",
+      "message": "string",
+      "result": [
+        "ref",
+        "nbu.bean.cert.NocCertificateResult"
+      ]
+    },
+    "nbu.bean.cert.NocCertificateParams": {
+      "csr": "string",
+      "userToken": "string"
+    },
+    "nbu.bean.cert.NocCertificateResult": {
+      "certificate": "string",
+      "certificateChain": "string"
+    }
+  },
+  "routes": {
+    "DELETE /v1/device/packages": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.params.UnbindDeviceParams"
+      ],
+      "method": "DELETE",
+      "path": "/v1/device/packages",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "CloudVideoApiV2.deleteDeviceProductList"
+    },
+    "DELETE /v1/geofencing/place": {
+      "method": "DELETE",
+      "path": "/v1/geofencing/place",
+      "pathFields": [],
+      "query": {
+        "placeId": "string"
+      },
+      "result": "empty",
+      "service": "app",
+      "source": "GeofencingApi.deletePlate"
+    },
+    "DELETE /v1/geofencing/status/{terminalId}": {
+      "method": "DELETE",
+      "path": "/v1/geofencing/status/{terminalId}",
+      "pathFields": [
+        "terminalId"
+      ],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "GeofencingApi.disableGeofencingStatus"
+    },
+    "DELETE /v1/lighting-effect/customized-effect": {
+      "method": "DELETE",
+      "path": "/v1/lighting-effect/customized-effect",
+      "pathFields": [],
+      "query": {
+        "id": "string"
+      },
+      "result": "empty",
+      "service": "app",
+      "source": "ThingApi.deleteCustomizedEffect"
+    },
+    "DELETE /v1/public/auth/unlink/{actionType}": {
+      "method": "DELETE",
+      "path": "/v1/public/auth/unlink/{actionType}",
+      "pathFields": [
+        "actionType"
+      ],
+      "query": {},
+      "result": "empty",
+      "service": "google",
+      "source": "GoogleSmartHomeApi.unbindGoogleAssistant"
+    },
+    "DELETE /v1/public/auth/{skillCode}": {
+      "method": "DELETE",
+      "path": "/v1/public/auth/{skillCode}",
+      "pathFields": [
+        "skillCode"
+      ],
+      "query": {},
+      "result": "empty",
+      "service": "alexa",
+      "source": "AlexaLinkApi.unbindAlexaAccount"
+    },
+    "DELETE /v1/summary": {
+      "body": [
+        "ref",
+        "iot.dailysummary.network.bean.params.DeleteSummaryParams"
+      ],
+      "method": "DELETE",
+      "path": "/v1/summary",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "DailySummaryApi.deleteSummary"
+    },
+    "DELETE /v1/things/user-role": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.share.params.DeviceUserRoleListParams"
+      ],
+      "method": "DELETE",
+      "path": "/v1/things/user-role",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "ShareApi.deleteSharedDevice"
+    },
+    "DELETE /v1/things/{thingName}/fullView": {
+      "method": "DELETE",
+      "path": "/v1/things/{thingName}/fullView",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": "empty",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.deletePanoramaView"
+    },
+    "DELETE /v1/videos": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.params.DeviceVideoParams"
+      ],
+      "method": "DELETE",
+      "path": "/v1/videos",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "CloudVideoApiV2.deleteCloudVideos"
+    },
+    "DELETE /v2/auth/acl": {
+      "method": "DELETE",
+      "path": "/v2/auth/acl",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.aclauth.result.AclAuthResult"
+      ],
+      "service": "app",
+      "source": "AclAuthApi.cancelAclAuth"
+    },
+    "DELETE /v2/device/trial": {
+      "body": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.TrialParamsV2"
+      ],
+      "method": "DELETE",
+      "path": "/v2/device/trial",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.TrialResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.cancelTrial"
+    },
+    "GET /app/v3/canary/user": {
+      "inputHeaders": {
+        "X-Authorization-JWT": "string",
+        "x-country-code": "string"
+      },
+      "method": "GET",
+      "path": "/app/v3/canary/user",
+      "pathFields": [],
+      "query": {
+        "accountId": "string",
+        "serviceId": [
+          "strings",
+          "string"
+        ]
+      },
+      "result": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.CanaryUserStatus"
+      ],
+      "service": "iam",
+      "sessionTokenHeader": true,
+      "signing": "iam",
+      "source": "IAMApi.getCanaryUser",
+      "withoutToken": true
+    },
+    "GET /app/v3/jwt": {
+      "inputHeaders": {
+        "x-country-code": "string"
+      },
+      "method": "GET",
+      "path": "/app/v3/jwt",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.TokenInfo"
+      ],
+      "service": "iam",
+      "sessionTokenHeader": true,
+      "source": "IAMApi.getTokenV3",
+      "withoutToken": true
+    },
+    "GET /app/v3/materials": {
+      "inputHeaders": {
+        "X-Authorization-JWT": "string",
+        "x-country-code": "string"
+      },
+      "method": "GET",
+      "path": "/app/v3/materials",
+      "pathFields": [],
+      "query": {
+        "accountId": "string",
+        "materialType": "string"
+      },
+      "result": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.MaterialsResult"
+      ],
+      "service": "iam",
+      "sessionTokenHeader": true,
+      "source": "IAMApi.getMaterials",
+      "withoutToken": true
+    },
+    "GET /v1/account/common-config": {
+      "method": "GET",
+      "path": "/v1/account/common-config",
+      "pathFields": [],
+      "query": {
+        "configNames": [
+          "list",
+          "string"
+        ]
+      },
+      "result": [
+        "ref",
+        "iot.cloud.bean.account.result.AccountCommonConfigResult"
+      ],
+      "service": "app",
+      "source": "AccountApi.getAccountCommonConfig"
+    },
+    "GET /v1/canary/terminal-user": {
+      "inputHeaders": {
+        "x-country-code": "string"
+      },
+      "method": "GET",
+      "path": "/v1/canary/terminal-user",
+      "pathFields": [],
+      "query": {
+        "serviceId": [
+          "strings",
+          "string"
+        ],
+        "terminalId": "string"
+      },
+      "result": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.CanaryUserStatus"
+      ],
+      "service": "iam",
+      "signing": "iam",
+      "source": "IAMApi.getCanaryUser",
+      "withoutToken": true
+    },
+    "GET /v1/geofencing/place": {
+      "method": "GET",
+      "path": "/v1/geofencing/place",
+      "pathFields": [],
+      "query": {
+        "page": "integer",
+        "pageSize": "integer",
+        "placeIds": [
+          "list",
+          "string"
+        ]
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.common.PageListResult<[\"ref\",\"iot.cloud.bean.smart.common.Place\"]>"
+      ],
+      "service": "app",
+      "source": "GeofencingApi.getPlaceList"
+    },
+    "GET /v1/geofencing/status/{terminalId}": {
+      "method": "GET",
+      "path": "/v1/geofencing/status/{terminalId}",
+      "pathFields": [
+        "terminalId"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.smart.common.GeofencingStatus"
+      ],
+      "service": "app",
+      "source": "GeofencingApi.getGeofencingStatus"
+    },
+    "GET /v1/lighting-effect/customized-effect": {
+      "method": "GET",
+      "path": "/v1/lighting-effect/customized-effect",
+      "pathFields": [],
+      "query": {
+        "effectIds": "string",
+        "page": "integer",
+        "pageSize": "integer",
+        "versions": "string"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.common.PageListResult<\"json\">"
+      ],
+      "service": "app",
+      "source": "ThingApi.retrieveCustomizedEffects"
+    },
+    "GET /v1/lighting-effect/predefined-effect": {
+      "method": "GET",
+      "path": "/v1/lighting-effect/predefined-effect",
+      "pathFields": [],
+      "query": {
+        "effectIds": "string",
+        "page": "integer",
+        "pageSize": "integer",
+        "versions": "string"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.common.PageListResult<\"json\">"
+      ],
+      "service": "app",
+      "source": "ThingApi.retrievePredefinedEffects"
+    },
+    "GET /v1/lighting-effect/predefined-effect-template": {
+      "method": "GET",
+      "path": "/v1/lighting-effect/predefined-effect-template",
+      "pathFields": [],
+      "query": {
+        "effectIds": "string",
+        "page": "integer",
+        "pageSize": "integer",
+        "versions": "string"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.common.PageListResult<\"json\">"
+      ],
+      "service": "app",
+      "source": "ThingApi.retrievePredefinedEffectTemplates"
+    },
+    "GET /v1/orders/app": {
+      "method": "GET",
+      "path": "/v1/orders/app",
+      "pathFields": [],
+      "query": {
+        "accountId": "string",
+        "page": "integer",
+        "pageSize": "integer"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.OrderPageListResult<[\"ref\",\"iot.cloud.bean.cloudvideo.common.OrderInfo\"]>"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getOrders"
+    },
+    "GET /v1/product/app": {
+      "method": "GET",
+      "path": "/v1/product/app",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.billing.result.ProductListResult"
+      ],
+      "service": "app",
+      "source": "BillingApi.getProductList"
+    },
+    "GET /v1/public/auth/{skillCode}": {
+      "method": "GET",
+      "path": "/v1/public/auth/{skillCode}",
+      "pathFields": [
+        "skillCode"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "libtpnetwork.libwss.bean.result.AppToAppLinkStatusResult"
+      ],
+      "service": "alexa",
+      "source": "TapoAlexaApi.getAppToAppLinkingStatus"
+    },
+    "GET /v1/regionCode/status": {
+      "method": "GET",
+      "path": "/v1/regionCode/status",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.regioncode.result.RegionCodeStatusResult"
+      ],
+      "service": "app",
+      "source": "RegionCodeApi.getRegionCodeStatus"
+    },
+    "GET /v1/requests/{requestId}": {
+      "method": "GET",
+      "path": "/v1/requests/{requestId}",
+      "pathFields": [
+        "requestId"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.common.AsyncResult"
+      ],
+      "service": "app",
+      "source": "AsyncApi.getAsyncRequestResult"
+    },
+    "GET /v1/server-info": {
+      "method": "GET",
+      "path": "/v1/server-info",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.auth.result.ServerInfoResult"
+      ],
+      "service": "app",
+      "source": "AuthApi.getServerInfo",
+      "withoutToken": true
+    },
+    "GET /v1/service/country": {
+      "method": "GET",
+      "path": "/v1/service/country",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.CountryCodeListResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApi.getCareServiceCountryList"
+    },
+    "GET /v1/service/model": {
+      "method": "GET",
+      "path": "/v1/service/model",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.ModelListResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getCareServiceModelList"
+    },
+    "GET /v1/service/url/secondary": {
+      "method": "GET",
+      "path": "/v1/service/url/secondary",
+      "pathFields": [],
+      "query": {
+        "clientType": "string"
+      },
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.TapoCareUrlResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getTapoCareUrlSecondary"
+    },
+    "GET /v1/subscription/downgrade": {
+      "method": "GET",
+      "path": "/v1/subscription/downgrade",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.DowngradeInfoResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getDowngradeInfo"
+    },
+    "GET /v1/summary": {
+      "headers": {
+        "x-cipher-suite": "2"
+      },
+      "method": "GET",
+      "path": "/v1/summary",
+      "pathFields": [],
+      "query": {
+        "date": "string",
+        "deviceId": "string"
+      },
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.SummaryResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.getSummary"
+    },
+    "GET /v1/summary/config": {
+      "method": "GET",
+      "path": "/v1/summary/config",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string"
+      },
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.common.SummaryConfig"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.getSummaryConfig"
+    },
+    "GET /v1/summary/global": {
+      "method": "GET",
+      "path": "/v1/summary/global",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.common.SummaryCanaryEnable"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.getSummaryCanaryEnable"
+    },
+    "GET /v1/summary/list": {
+      "headers": {
+        "x-cipher-suite": "2"
+      },
+      "method": "GET",
+      "path": "/v1/summary/list",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "page": "integer",
+        "pageSize": "integer"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.SummaryListResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.getSummaryList"
+    },
+    "GET /v1/summary/metadata": {
+      "headers": {
+        "x-cipher-suite": "2"
+      },
+      "method": "GET",
+      "path": "/v1/summary/metadata",
+      "pathFields": [],
+      "query": {
+        "date": "string",
+        "deviceId": "string",
+        "uuid": "string"
+      },
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.SummaryClipInfoResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.getSummaryClipInfo"
+    },
+    "GET /v1/summary/recent": {
+      "headers": {
+        "x-cipher-suite": "2"
+      },
+      "method": "GET",
+      "path": "/v1/summary/recent",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "size": "integer"
+      },
+      "queryRequired": [
+        "size"
+      ],
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.RecentSummaryListResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.getRecentSummaryList"
+    },
+    "GET /v1/summary/support": {
+      "method": "GET",
+      "path": "/v1/summary/support",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "deviceType": "string",
+        "timezone": "string"
+      },
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.SummarySupportResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.checkSupportDailySummary"
+    },
+    "GET /v1/things/{thingName}/features/{featureType}": {
+      "method": "GET",
+      "path": "/v1/things/{thingName}/features/{featureType}",
+      "pathFields": [
+        "thingName",
+        "featureType"
+      ],
+      "query": {},
+      "result": "json",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.getThingFeature"
+    },
+    "GET /v1/things/{thingName}/fullView": {
+      "method": "GET",
+      "path": "/v1/things/{thingName}/fullView",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingPanoramaViewResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.getPanoramaView"
+    },
+    "GET /v1/things/{thingName}/history-data/runtime": {
+      "method": "GET",
+      "path": "/v1/things/{thingName}/history-data/runtime",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {
+        "lastRefreshTime": "integer",
+        "startIndex": "integer"
+      },
+      "queryRequired": [
+        "lastRefreshTime",
+        "startIndex"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.OverallReportsResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.getTRVOverallReports"
+    },
+    "GET /v1/things/{thingName}/history-data/temp": {
+      "method": "GET",
+      "path": "/v1/things/{thingName}/history-data/temp",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {
+        "lastRefreshTime": "integer",
+        "startIndex": "integer"
+      },
+      "queryRequired": [
+        "lastRefreshTime",
+        "startIndex"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.DetailReportsResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.getTRVDetailReports"
+    },
+    "GET /v1/things/{thingName}/history-data/{dataType}": {
+      "method": "GET",
+      "path": "/v1/things/{thingName}/history-data/{dataType}",
+      "pathFields": [
+        "thingName",
+        "dataType"
+      ],
+      "query": {
+        "lastRefreshTime": "integer",
+        "startIndex": "integer",
+        "timeRangeTypeList": "string"
+      },
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingHistoryDataResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.getHistoryData"
+    },
+    "GET /v1/things/{thingName}/presets": {
+      "method": "GET",
+      "path": "/v1/things/{thingName}/presets",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": "json",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.getThingPresets"
+    },
+    "GET /v1/videos": {
+      "method": "GET",
+      "path": "/v1/videos",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "endTime": "string",
+        "order": "string",
+        "page": "integer",
+        "pageSize": "integer",
+        "startTime": "string",
+        "uuid": "string"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.CloudVideoPageListResult<[\"ref\",\"iot.cloud.bean.cloudvideo.common.CloudVideo\"]>"
+      ],
+      "service": "app",
+      "source": "CloudVideoApi.getCloudVideos"
+    },
+    "GET /v1/videos/timestamps": {
+      "method": "GET",
+      "path": "/v1/videos/timestamps",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "endDate": "string",
+        "startDate": "string"
+      },
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.DeviceVideoDateResult<[\"ref\",\"iot.cloud.bean.cloudvideo.common.HasVideoTime\"]>"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getHasVideoDateList"
+    },
+    "GET /v1/voice-packages": {
+      "method": "GET",
+      "path": "/v1/voice-packages",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.robot.VoicePackages"
+      ],
+      "service": "app",
+      "source": "RobotThingApi.getRobotVoicePackages"
+    },
+    "GET /v1/voice-packages/signed-url": {
+      "method": "GET",
+      "path": "/v1/voice-packages/signed-url",
+      "pathFields": [],
+      "query": {
+        "voicePackageId": "string"
+      },
+      "result": [
+        "ref",
+        "iot.cloud.bean.robot.SignedUrl"
+      ],
+      "service": "app",
+      "source": "RobotThingApi.getRobotVoicePackagesSignedUrl"
+    },
+    "GET /v1/weeklyReport/dates": {
+      "method": "GET",
+      "path": "/v1/weeklyReport/dates",
+      "pathFields": [],
+      "query": {
+        "order": "string",
+        "page": "integer"
+      },
+      "queryRequired": [
+        "page"
+      ],
+      "result": [
+        "ref",
+        "iot.weeklyreport.network.bean.result.WeeklyReport"
+      ],
+      "service": "app",
+      "source": "WeeklyReportApi.getWeeklyReportDates"
+    },
+    "GET /v2/auth/acl": {
+      "method": "GET",
+      "path": "/v2/auth/acl",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.aclauth.result.AclAuthStatusResult"
+      ],
+      "service": "app",
+      "source": "AclAuthApi.getAclAuthStatus"
+    },
+    "GET /v2/device/packages": {
+      "method": "GET",
+      "path": "/v2/device/packages",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "deviceType": "string"
+      },
+      "result": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.DeviceCloudProductV2"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getCloudProduct"
+    },
+    "GET /v2/device/packages/byAccount": {
+      "method": "GET",
+      "path": "/v2/device/packages/byAccount",
+      "pathFields": [],
+      "query": {
+        "accountId": "string",
+        "deviceTypeFilters": "string",
+        "page": "integer",
+        "pageSize": "integer"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.DeviceOrderListResult<[\"ref\",\"libiotcloud.bean.cloudvideo.DeviceCloudProductV2\"]>"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getAllHasCloudProductDevices"
+    },
+    "GET /v2/kasa-data-migrations/status": {
+      "method": "GET",
+      "path": "/v2/kasa-data-migrations/status",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.kasadatamigration.MigrationResult"
+      ],
+      "service": "app",
+      "source": "KasaDataMigrationApi.getDataMigrationsStatus"
+    },
+    "GET /v2/service/country": {
+      "method": "GET",
+      "path": "/v2/service/country",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.CountryCodeListResultV2"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getCareServiceCountryList"
+    },
+    "GET /v2/things/other-app-things": {
+      "method": "GET",
+      "path": "/v2/things/other-app-things",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.aclauth.result.OtherAppThingsResult"
+      ],
+      "service": "app",
+      "source": "AclAuthApi.getOtherAppThings"
+    },
+    "GET /v2/things/other-brand": {
+      "method": "GET",
+      "path": "/v2/things/other-brand",
+      "pathFields": [],
+      "query": {
+        "page": "integer",
+        "pageSize": "integer"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.common.PageListResult<[\"ref\",\"iot.cloud.bean.thing.common.ThingInfo\"]>"
+      ],
+      "service": "app",
+      "source": "AclAuthApi.getOtherBrandThings"
+    },
+    "GET /v2/videos/devices": {
+      "method": "GET",
+      "path": "/v2/videos/devices",
+      "pathFields": [],
+      "query": {
+        "deviceTypeFilters": "string"
+      },
+      "result": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.CloudVideoDevicesResultV2"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getCloudVideoDevices"
+    },
+    "GET /v2/videos/id": {
+      "headers": {
+        "x-cipher-suite": "2"
+      },
+      "method": "GET",
+      "path": "/v2/videos/id",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "uuid": "string"
+      },
+      "result": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.CloudVideoV2"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getCloudVideoByUUID"
+    },
+    "GET /v2/videos/list": {
+      "method": "GET",
+      "path": "/v2/videos/list",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "endTime": "string",
+        "eventTypeFilters": "string",
+        "order": "string",
+        "page": "integer",
+        "pageSize": "integer",
+        "startTime": "string",
+        "uuid": "string"
+      },
+      "queryRequired": [
+        "page",
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.CloudVideoPageListResult<[\"ref\",\"libiotcloud.bean.cloudvideo.CloudVideoV2\"]>"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getCloudVideos"
+    },
+    "GET /v2/videos/recent": {
+      "headers": {
+        "x-cipher-suite": "2"
+      },
+      "method": "GET",
+      "path": "/v2/videos/recent",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string",
+        "order": "string",
+        "pageSize": "integer"
+      },
+      "queryRequired": [
+        "pageSize"
+      ],
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.CloudVideoPageListResult<[\"ref\",\"libiotcloud.bean.cloudvideo.CloudVideoV2\"]>"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getRecentCloudVideo"
+    },
+    "PATCH /v1/geofencing/place": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.smart.common.Place"
+      ],
+      "method": "PATCH",
+      "path": "/v1/geofencing/place",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.smart.common.Place"
+      ],
+      "service": "app",
+      "source": "GeofencingApi.updatePlace"
+    },
+    "PATCH /v1/things/{thingName}/features/{featureType}": {
+      "body": "json",
+      "method": "PATCH",
+      "path": "/v1/things/{thingName}/features/{featureType}",
+      "pathFields": [
+        "thingName",
+        "featureType"
+      ],
+      "query": {},
+      "result": "json",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.updateThingFeature"
+    },
+    "POST / \u00b7 getAccountInfo": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetAccountInfoReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetAccountInfoRes"
+      ],
+      "rpcMethod": "getAccountInfo",
+      "service": "legacy",
+      "source": "AppServerHelper.getAccountInfo"
+    },
+    "POST / \u00b7 getAppVersions": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetAppVersionsReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetAppVersionsRes"
+      ],
+      "rpcMethod": "getAppVersions",
+      "service": "legacy",
+      "source": "AppServerHelper.getAppVersions"
+    },
+    "POST / \u00b7 getCloudAccountStatus": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetCloudAccountStatusReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetCloudAccountStatusRes"
+      ],
+      "rpcMethod": "getCloudAccountStatus",
+      "service": "legacy",
+      "source": "AppServerHelper.getCloudAccountStatus"
+    },
+    "POST / \u00b7 getDeviceInfo": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceInfoReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceInfoRes"
+      ],
+      "rpcMethod": "getDeviceInfo",
+      "service": "legacy",
+      "source": "AppServerHelper.getDeviceInfo"
+    },
+    "POST / \u00b7 getDeviceList": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceListReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceListRes"
+      ],
+      "rpcMethod": "getDeviceList",
+      "service": "legacy",
+      "source": "AppServerHelper.getDeviceList"
+    },
+    "POST / \u00b7 getDeviceUserInfo": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceUserInfoReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceUserInfoRes"
+      ],
+      "rpcMethod": "getDeviceUserInfo",
+      "service": "legacy",
+      "source": "AppServerHelper.getDeviceUserInfo"
+    },
+    "POST / \u00b7 getIntlFwList": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetIntlFwListReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetIntlFwListRes"
+      ],
+      "rpcMethod": "getSecureFwList",
+      "service": "legacy",
+      "source": "AppServerHelper.getIntlFwList"
+    },
+    "POST / \u00b7 getIntlFwVersions": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetIntlFwVersionsReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetIntlFwVersionsRes"
+      ],
+      "rpcMethod": "getIntlFwVersions",
+      "service": "legacy",
+      "source": "AppServerHelper.getIntlFwVersions"
+    },
+    "POST / \u00b7 getNewestAppVersion": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetNewestAppVersionReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetNewestAppVersionRes"
+      ],
+      "rpcMethod": "getNewestAppVersion",
+      "service": "legacy",
+      "source": "AppServerHelper.getNewestAppVersion"
+    },
+    "POST / \u00b7 getNotice": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetNoticeReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetNoticeRes"
+      ],
+      "rpcMethod": "getNotice",
+      "service": "legacy",
+      "source": "AppServerHelper.getNotice"
+    },
+    "POST / \u00b7 getSubscribeMsgType": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetSubscribeMsgTypeReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetSubscribeMsgTypeRes"
+      ],
+      "rpcMethod": "getSubscribeMsgType",
+      "service": "legacy",
+      "source": "AppServerHelper.getSubscribeMsgType"
+    },
+    "POST / \u00b7 helloCloud": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.HelloCloudReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.HelloCloudRes"
+      ],
+      "rpcMethod": "helloCloud",
+      "service": "legacy",
+      "source": "AppServerHelper.helloCloud"
+    },
+    "POST / \u00b7 refreshToken": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.RefreshTokenReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.RefreshTokenRes"
+      ],
+      "rpcMethod": "refreshToken",
+      "service": "legacy",
+      "source": "AppServerHelper.refreshToken"
+    },
+    "POST / \u00b7 register": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.RegisterReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.RegisterRes"
+      ],
+      "rpcMethod": "register",
+      "service": "legacy",
+      "source": "AppServerHelper.register"
+    },
+    "POST /api/v2/account/captchaLogin": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.account.params.LoginV2Params"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/captchaLogin",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.account.result.LoginV2Result"
+      ],
+      "service": "signed",
+      "source": "AccountV2Api.captchaLogin"
+    },
+    "POST /api/v2/account/changeMFAEmail": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.ChangeMfaEmailParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/changeMFAEmail",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.changeMFAEmail"
+    },
+    "POST /api/v2/account/checkOldMFAEmailVC": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.CheckOldMfaEmailParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/checkOldMFAEmailVC",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.mfa.result.CheckOldMFAEmailResult"
+      ],
+      "service": "signed",
+      "source": "MultiFactorAuthApi.checkOldMFAEmailVC"
+    },
+    "POST /api/v2/account/checkPassword": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.account.params.CheckPasswordParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/checkPassword",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.account.result.CheckPasswordV2Result"
+      ],
+      "service": "signed",
+      "source": "AccountV2Api.checkPassword"
+    },
+    "POST /api/v2/account/enableMFA": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.MfaEnableParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/enableMFA",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.enableMFA"
+    },
+    "POST /api/v2/account/getAccountInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.account.params.CloudUserParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getAccountInfo",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.account.result.CloudUserResult"
+      ],
+      "service": "signed",
+      "source": "AccountV2Api.getAccountInfo"
+    },
+    "POST /api/v2/account/getCandidateTerminalInfoList": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TerminalParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getCandidateTerminalInfoList",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.mfa.result.CandidateTerminalInfoResult"
+      ],
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getCandidateTerminalInfoList"
+    },
+    "POST /api/v2/account/getEmailVC4DisableMFA": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TerminalParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getEmailVC4DisableMFA",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getEmailVC4DisableMFA"
+    },
+    "POST /api/v2/account/getEmailVC4EnableMFA": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TerminalParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getEmailVC4EnableMFA",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getEmailVC4EnableMFA"
+    },
+    "POST /api/v2/account/getEmailVC4TerminalMFA": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TerminalParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getEmailVC4TerminalMFA",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getEmailVC4TerminalMFA"
+    },
+    "POST /api/v2/account/getMFAFeatureStatus": {
+      "method": "POST",
+      "path": "/api/v2/account/getMFAFeatureStatus",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.mfa.result.MfaResult"
+      ],
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getMFAFeatureStatus"
+    },
+    "POST /api/v2/account/getNewMFAEmailVC": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.GetNewMfaEmailCodeParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getNewMFAEmailVC",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getNewMFAEmailVC"
+    },
+    "POST /api/v2/account/getOldMFAEmailVC": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TerminalParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getOldMFAEmailVC",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getOldMFAEmailVC"
+    },
+    "POST /api/v2/account/getPushVC4TerminalMFA": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TerminalParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getPushVC4TerminalMFA",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getPushVC4TerminalMFA"
+    },
+    "POST /api/v2/account/getResetPasswordEmail": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.account.params.CloudUserEmailParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getResetPasswordEmail",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "AccountV2Api.getResetPasswordEmail"
+    },
+    "POST /api/v2/account/getTerminalInfoListByPage": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TerminalInfoListByPageParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getTerminalInfoListByPage",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.mfa.result.TerminalInfoListByPageResult"
+      ],
+      "service": "signed",
+      "source": "MultiFactorAuthApi.getTerminalInfoListByPage"
+    },
+    "POST /api/v2/account/getTopicSubscription": {
+      "body": [
+        "ref",
+        "cloud.bean.account.params.TopicSubscriptionParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/getTopicSubscription",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.account.result.TopicSubscriptionResult"
+      ],
+      "service": "signed",
+      "source": "AccountV2Api.getTopicSubscription"
+    },
+    "POST /api/v2/account/logout": {
+      "body": [
+        "ref",
+        "cloud.bean.account.params.CloudUserParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/logout",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "AccountV2Api.logout"
+    },
+    "POST /api/v2/account/modifyCloudPassword": {
+      "body": [
+        "ref",
+        "cloud.bean.account.params.ModifyCloudPasswordParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/modifyCloudPassword",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "AccountV2Api.modifyCloudPassword"
+    },
+    "POST /api/v2/account/register": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.account.params.RegisterV2Params"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/register",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.account.result.RegisterV2Result"
+      ],
+      "service": "signed",
+      "source": "AccountV2Api.register"
+    },
+    "POST /api/v2/account/removeTrustedTerminalList": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TrustedTerminalRemoveParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/removeTrustedTerminalList",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.removeTrustedTerminalList"
+    },
+    "POST /api/v2/account/resendRegEmail": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.account.params.CloudUserEmailParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/resendRegEmail",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "AccountV2Api.resendRegEmail"
+    },
+    "POST /api/v2/account/secureDisableMFA": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.MfaDisableParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/secureDisableMFA",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.secureDisableMFA"
+    },
+    "POST /api/v2/account/trustCandidateTerminalList": {
+      "body": [
+        "ref",
+        "cloud.bean.mfa.params.TrustCandidateListParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/trustCandidateTerminalList",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MultiFactorAuthApi.trustCandidateTerminalList"
+    },
+    "POST /api/v2/account/updateAccountInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.account.params.UpdateAccountInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/updateAccountInfo",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "AccountV2Api.updateAccountInfo"
+    },
+    "POST /api/v2/account/updateTopicSubscription": {
+      "body": [
+        "ref",
+        "cloud.bean.account.params.UpdateTopicSubscriptionParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/account/updateTopicSubscription",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "AccountV2Api.updateTopicSubscription"
+    },
+    "POST /api/v2/common/addDeviceUser": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceUserParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/addDeviceUser",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "DeviceV2Api.addDeviceUser"
+    },
+    "POST /api/v2/common/addShareBlackList": {
+      "body": [
+        "ref",
+        "cloud.bean.share.params.ShareBlacklistUpdateParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/addShareBlackList",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.share.result.ShareBlacklistUpdateResult"
+      ],
+      "service": "signed",
+      "source": "ShareV2Api.addShareBlackList"
+    },
+    "POST /api/v2/common/batchGetDeviceUserNumberLimit": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceUserNumberLimitParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/batchGetDeviceUserNumberLimit",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceUserNumberLimitListResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.batchGetDeviceUserNumberLimit"
+    },
+    "POST /api/v2/common/delAppNotification": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.NotificationMsgTypeListParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/delAppNotification",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MessagePushV2Api.delAppNotification"
+    },
+    "POST /api/v2/common/delAppNotificationById": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.NotificationMsgIdListParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/delAppNotificationById",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MessagePushV2Api.delAppNotificationById"
+    },
+    "POST /api/v2/common/getAppNotificationByPage": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.NotificationParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getAppNotificationByPage",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.push.result.NotificationMsgListResult"
+      ],
+      "service": "signed",
+      "source": "MessagePushV2Api.getAppNotificationByPage"
+    },
+    "POST /api/v2/common/getAppServiceUrlById": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.webservice.params.AppServiceUrlParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getAppServiceUrlById",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.webservice.result.AppServiceUrlListResult"
+      ],
+      "service": "signed",
+      "source": "WebServiceV2Api.getAppServiceUrlById"
+    },
+    "POST /api/v2/common/getAppVersions": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.update.params.AppVersionsParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getAppVersions",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.update.result.AppVersionsResult"
+      ],
+      "service": "signed",
+      "source": "AppUpdateV2Api.getAppVersions"
+    },
+    "POST /api/v2/common/getDeviceConfigInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceConfigInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getDeviceConfigInfo",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceConfigInfoListResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.getDeviceConfigInfo"
+    },
+    "POST /api/v2/common/getDeviceInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getDeviceInfo",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceInfoResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.getDeviceInfo"
+    },
+    "POST /api/v2/common/getDeviceListByPage": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceListPageParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getDeviceListByPage",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceListPageResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.getDeviceListByPage"
+    },
+    "POST /api/v2/common/getDeviceOwnerInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getDeviceOwnerInfo",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceOwnerInfoResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.getDeviceOwnerInfo"
+    },
+    "POST /api/v2/common/getDeviceUserInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getDeviceUserInfo",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceUserListResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.getDeviceUserInfo"
+    },
+    "POST /api/v2/common/getIntlFwList": {
+      "body": [
+        "ref",
+        "cloud.bean.firmware.params.FirmwareInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getIntlFwList",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.firmware.result.FirmwareListResult"
+      ],
+      "service": "signed",
+      "source": "FirmwareV2Api.getIntlFwList"
+    },
+    "POST /api/v2/common/getIntlFwVersions": {
+      "body": [
+        "ref",
+        "cloud.bean.firmware.params.FirmwareInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getIntlFwVersions",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.firmware.result.FirmwareListResult"
+      ],
+      "service": "signed",
+      "source": "FirmwareV2Api.getIntlFwVersions"
+    },
+    "POST /api/v2/common/getMultiVersionConfig": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.webservice.params.MultiVersionConfigParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getMultiVersionConfig",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.webservice.result.MultiVersionConfigResult"
+      ],
+      "service": "signed",
+      "source": "WebServiceV2Api.getMultiVersionConfig"
+    },
+    "POST /api/v2/common/getNewestAppVersion": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.update.params.AppVersionParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getNewestAppVersion",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.update.result.AppVersionResult"
+      ],
+      "service": "signed",
+      "source": "AppUpdateV2Api.getNewestAppVersion"
+    },
+    "POST /api/v2/common/getProvisioneesForTSS": {
+      "method": "POST",
+      "path": "/api/v2/common/getProvisioneesForTSS",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceProvisioneeListResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.getProvisioneesForTSS"
+    },
+    "POST /api/v2/common/getShareBlackListByPage": {
+      "body": [
+        "ref",
+        "cloud.bean.share.params.ShareBlacklistParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getShareBlackListByPage",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.share.result.ShareBlacklistResult"
+      ],
+      "service": "signed",
+      "source": "ShareV2Api.getShareBlackListByPage"
+    },
+    "POST /api/v2/common/getSilentModRule": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.SilentModeGetParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getSilentModRule",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.push.result.SilentModeRuleListResult"
+      ],
+      "service": "signed",
+      "source": "MessagePushV2Api.getSilentModRule"
+    },
+    "POST /api/v2/common/getSubscribeMsgType": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.SubscribeMsgTypeParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getSubscribeMsgType",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.push.SubscribeMsgBean"
+      ],
+      "service": "signed",
+      "source": "MessagePushV2Api.getSubscribeMsgType"
+    },
+    "POST /api/v2/common/getWebServiceInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.webservice.params.WebServiceInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/getWebServiceInfo",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.webservice.result.WebServiceInfoResult"
+      ],
+      "service": "signed",
+      "source": "WebServiceV2Api.getWebServiceInfo"
+    },
+    "POST /api/v2/common/helloCloud": {
+      "anonymous": true,
+      "body": [
+        "ref",
+        "cloud.bean.protocol.params.HelloCloudParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/helloCloud",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.protocol.result.HelloCloudResult"
+      ],
+      "service": "signed",
+      "source": "ProtocolV2Api.helloCloud"
+    },
+    "POST /api/v2/common/launchDeviceShare": {
+      "body": [
+        "ref",
+        "cloud.bean.share.params.DeviceShareListParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/launchDeviceShare",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.share.result.DeviceShareListResult"
+      ],
+      "service": "signed",
+      "source": "ShareV2Api.launchDeviceShare"
+    },
+    "POST /api/v2/common/notifyDeviceForTSS": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceProvisioneeNotifyParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/notifyDeviceForTSS",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "DeviceV2Api.notifyDeviceForTSS"
+    },
+    "POST /api/v2/common/postPushInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.PushInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/postPushInfo",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MessagePushV2Api.postPushInfo"
+    },
+    "POST /api/v2/common/removeDeviceUser": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceUserParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/removeDeviceUser",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "DeviceV2Api.removeDeviceUser"
+    },
+    "POST /api/v2/common/removeShareBlackList": {
+      "body": [
+        "ref",
+        "cloud.bean.share.params.ShareBlacklistUpdateParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/removeShareBlackList",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.share.result.ShareBlacklistUpdateResult"
+      ],
+      "service": "signed",
+      "source": "ShareV2Api.removeShareBlackList"
+    },
+    "POST /api/v2/common/setBadge": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.BadgeParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/setBadge",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MessagePushV2Api.setBadge"
+    },
+    "POST /api/v2/common/setSilentModRule": {
+      "body": [
+        "ref",
+        "cloud.bean.push.SilentModeRule"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/setSilentModRule",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MessagePushV2Api.setSilentModRule"
+    },
+    "POST /api/v2/common/subscribeMsg": {
+      "body": [
+        "ref",
+        "cloud.bean.push.SubscribeMsgBean"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/subscribeMsg",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MessagePushV2Api.subscribeMsg"
+    },
+    "POST /api/v2/common/transferDeviceOwnership": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceOwnershipParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/transferDeviceOwnership",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "DeviceV2Api.transferDeviceOwnership"
+    },
+    "POST /api/v2/common/unbindDeviceListWithFeatureInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceFeatureParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/unbindDeviceListWithFeatureInfo",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.device.result.DeviceUnbindFeatureResult"
+      ],
+      "service": "signed",
+      "source": "DeviceV2Api.unbindDeviceListWithFeatureInfo"
+    },
+    "POST /api/v2/common/unsubscribeNotification": {
+      "body": [
+        "ref",
+        "cloud.bean.push.params.UnsubscribeMsgParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/unsubscribeNotification",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "MessagePushV2Api.unsubscribeNotification"
+    },
+    "POST /api/v2/common/uploadServiceStatusInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.webservice.params.ServiceStatusInfoParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/common/uploadServiceStatusInfo",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "signed",
+      "source": "WebServiceV2Api.uploadServiceStatusInfo"
+    },
+    "POST /api/v2/data/app/uploadBasicData": {
+      "body": [
+        "ref",
+        "cloud.bean.webservice.params.DataCollectRequestParams"
+      ],
+      "method": "POST",
+      "path": "/api/v2/data/app/uploadBasicData",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "analytics",
+      "signing": "analytics",
+      "source": "WebServiceV2Api.uploadBasicDataV2"
+    },
+    "POST /app/v3/tasks/close": {
+      "body": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.Event"
+      ],
+      "inputHeaders": {
+        "X-Authorization-JWT": "string",
+        "x-country-code": "string"
+      },
+      "method": "POST",
+      "path": "/app/v3/tasks/close",
+      "pathFields": [],
+      "query": {
+        "disableDataAnalysisReport": "integer"
+      },
+      "queryRequired": [
+        "disableDataAnalysisReport"
+      ],
+      "result": "empty",
+      "service": "iam",
+      "signing": "iam",
+      "source": "IAMApi.closeBanner",
+      "withoutToken": true
+    },
+    "POST /app/v3/tasks/count": {
+      "body": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.ShowedTaskParams"
+      ],
+      "inputHeaders": {
+        "X-Authorization-JWT": "string",
+        "x-country-code": "string"
+      },
+      "method": "POST",
+      "path": "/app/v3/tasks/count",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.ShowedTaskResult"
+      ],
+      "service": "iam",
+      "sessionTokenHeader": true,
+      "signing": "iam",
+      "source": "IAMApi.uploadShowedTask",
+      "withoutToken": true
+    },
+    "POST /app/v3/tasks/event": {
+      "body": [
+        "ref",
+        "libtpinappmessaging.cloud.nbu.bean.iam.Event"
+      ],
+      "inputHeaders": {
+        "X-Authorization-JWT": "string",
+        "x-country-code": "string"
+      },
+      "method": "POST",
+      "path": "/app/v3/tasks/event",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "iam",
+      "signing": "iam",
+      "source": "IAMApi.uploadEvent",
+      "withoutToken": true
+    },
+    "POST /oauth2/api/getAuthCode": {
+      "body": [
+        "ref",
+        "libtpgoogleassistant.bean.params.AuthCodeParams"
+      ],
+      "method": "POST",
+      "path": "/oauth2/api/getAuthCode",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "libtpgoogleassistant.bean.result.AuthResult<[\"ref\",\"libtpgoogleassistant.bean.result.AuthCodeResult\"]>"
+      ],
+      "service": "oauth",
+      "source": "OAuthApi.getAuthCode"
+    },
+    "POST /v1/account/common-config": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.account.params.AccountCommonConfigParams"
+      ],
+      "method": "POST",
+      "path": "/v1/account/common-config",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "AccountApi.setAccountCommonConfig"
+    },
+    "POST /v1/auth/app": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.auth.params.AuthParams"
+      ],
+      "method": "POST",
+      "path": "/v1/auth/app",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.auth.result.AuthResult"
+      ],
+      "service": "security",
+      "source": "AuthApi.appAuth",
+      "withoutToken": true
+    },
+    "POST /v1/certificate/noc/app/apply": {
+      "body": [
+        "ref",
+        "nbu.bean.cert.NocCertificateParams"
+      ],
+      "method": "POST",
+      "path": "/v1/certificate/noc/app/apply",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "nbu.bean.cert.CertificateResult<[\"ref\",\"nbu.bean.cert.NocCertificateResult\"]>"
+      ],
+      "service": "cvm",
+      "source": "CertificateApi.applyAppNocCertificate"
+    },
+    "POST /v1/events/subscriptions": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.push.params.IoTSubscribeMsgParams"
+      ],
+      "method": "POST",
+      "path": "/v1/events/subscriptions",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "IoTMessagePushApi.subscribeMsg"
+    },
+    "POST /v1/families/thing-onboarding": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.family.params.ThingFamilyParams"
+      ],
+      "method": "POST",
+      "path": "/v1/families/thing-onboarding",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "FamilyApi.updateThingSetupFamilySetting"
+    },
+    "POST /v1/geofencing/place": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.smart.common.Place"
+      ],
+      "method": "POST",
+      "path": "/v1/geofencing/place",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.smart.common.Place"
+      ],
+      "service": "app",
+      "source": "GeofencingApi.createPlace"
+    },
+    "POST /v1/geofencing/status/{terminalId}": {
+      "method": "POST",
+      "path": "/v1/geofencing/status/{terminalId}",
+      "pathFields": [
+        "terminalId"
+      ],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "GeofencingApi.enableGeofencingStatus"
+    },
+    "POST /v1/lighting-effect/customized-effect": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.ThingLightingEffectParams"
+      ],
+      "method": "POST",
+      "path": "/v1/lighting-effect/customized-effect",
+      "pathFields": [],
+      "query": {},
+      "result": "json",
+      "service": "app",
+      "source": "ThingApi.createCustomizedEffect"
+    },
+    "POST /v1/notificationSwitch/updateNotificationStatus": {
+      "body": [
+        "ref",
+        "iot.tapocarenotification.network.bean.params.UpdateNotificationStatusParams"
+      ],
+      "method": "POST",
+      "path": "/v1/notificationSwitch/updateNotificationStatus",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "TapoCareNotificationApi.updateNotificationStatus"
+    },
+    "POST /v1/public/auth/islinked/{actionType}": {
+      "method": "POST",
+      "path": "/v1/public/auth/islinked/{actionType}",
+      "pathFields": [
+        "actionType"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "libtpnetwork.libwss.bean.result.GoogleAssistantLinkInfoResult"
+      ],
+      "service": "google",
+      "source": "GoogleSmartHomeApi.isGoogleAssistantLinked"
+    },
+    "POST /v1/public/auth/{skillCode}": {
+      "body": [
+        "ref",
+        "libtpnetwork.libwss.bean.params.SkillActiveParams"
+      ],
+      "method": "POST",
+      "path": "/v1/public/auth/{skillCode}",
+      "pathFields": [
+        "skillCode"
+      ],
+      "query": {},
+      "result": "empty",
+      "service": "alexa",
+      "source": "TapoAlexaApi.doAccountLinkAndSkillActive"
+    },
+    "POST /v1/receipt/match": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.billing.params.ReceiptParams"
+      ],
+      "method": "POST",
+      "path": "/v1/receipt/match",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.billing.result.JudgeReceiptResult"
+      ],
+      "service": "app",
+      "source": "BillingApi.judgeReceiptWithAccount"
+    },
+    "POST /v1/receipt/verify": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.billing.params.ReceiptParams"
+      ],
+      "method": "POST",
+      "path": "/v1/receipt/verify",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.billing.result.VerifyReceiptResult"
+      ],
+      "service": "app",
+      "source": "BillingApi.verifyReceipt"
+    },
+    "POST /v1/regionCode": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.regioncode.params.RegionCodeParams"
+      ],
+      "method": "POST",
+      "path": "/v1/regionCode",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.regioncode.result.ModifyRegionResult"
+      ],
+      "service": "app",
+      "source": "RegionCodeApi.modifyRegionCode"
+    },
+    "POST /v1/summary": {
+      "body": [
+        "ref",
+        "iot.dailysummary.network.bean.params.CreateSummaryParams"
+      ],
+      "method": "POST",
+      "path": "/v1/summary",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.SummaryEventIdResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.createSummary"
+    },
+    "POST /v1/summary/cancel": {
+      "body": [
+        "ref",
+        "iot.dailysummary.network.bean.params.CancelCreateSummaryParams"
+      ],
+      "method": "POST",
+      "path": "/v1/summary/cancel",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.SummaryEventIdResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.cancelCreateSummary"
+    },
+    "POST /v1/summary/config": {
+      "body": [
+        "ref",
+        "iot.dailysummary.network.bean.common.SummaryConfig"
+      ],
+      "method": "POST",
+      "path": "/v1/summary/config",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "DailySummaryApi.setSummaryConfig"
+    },
+    "POST /v1/summary/progress": {
+      "body": [
+        "ref",
+        "iot.dailysummary.network.bean.params.SummaryCreateProgressParams"
+      ],
+      "method": "POST",
+      "path": "/v1/summary/progress",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.dailysummary.network.bean.result.SummaryListCreateResult"
+      ],
+      "service": "app",
+      "source": "DailySummaryApi.checkSummaryCreateProgress"
+    },
+    "POST /v1/terminals/events": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.smart.common.TerminalEvent"
+      ],
+      "method": "POST",
+      "path": "/v1/terminals/events",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "GeofencingApi.postEvent"
+    },
+    "POST /v1/things/batch-unbind": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.ThingBatchUnbindParams"
+      ],
+      "method": "POST",
+      "path": "/v1/things/batch-unbind",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "list",
+        [
+          "ref",
+          "iot.cloud.bean.thing.result.ThingBatchUnbindResult"
+        ]
+      ],
+      "service": "app",
+      "source": "ThingApi.batchUnbindThing"
+    },
+    "POST /v1/things/{thingName}/events/mute": {
+      "method": "POST",
+      "path": "/v1/things/{thingName}/events/mute",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {
+        "msgTypes": "string"
+      },
+      "result": "empty",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.muteThingEvent"
+    },
+    "POST /v1/things/{thingName}/history-data/{dataType}/report": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.ThingHistoryDataReportParams"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/history-data/{dataType}/report",
+      "pathFields": [
+        "thingName",
+        "dataType"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingHistoryDataReportResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.exportHistoryDataReport"
+    },
+    "POST /v1/things/{thingName}/onboarding": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.SubThingCategoryScanParams"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/onboarding",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": "empty",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.beginScanSubDevice"
+    },
+    "POST /v1/things/{thingName}/onboarding/sub-things": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.SubThingAddListParams"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/onboarding/sub-things",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": "empty",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.bindSubDevices"
+    },
+    "POST /v1/things/{thingName}/onboarding/sub-things/setting": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.SubThingQuickSetupInfoListParams"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/onboarding/sub-things/setting",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.SubThingSettingResultListResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.setSubDeviceQuickSetupInfo"
+    },
+    "POST /v1/things/{thingName}/presets": {
+      "body": "json",
+      "method": "POST",
+      "path": "/v1/things/{thingName}/presets",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {
+        "index": "integer"
+      },
+      "result": "empty",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.updateThingPresets"
+    },
+    "POST /v1/things/{thingName}/rules/type/dynamicLightEffect": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.common.ThingRuleLightEffect"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/rules/type/dynamicLightEffect",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingRuleUpdateResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.addLightEffectRule"
+    },
+    "POST /v1/things/{thingName}/services": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.ThingServiceParams"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/services",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingServiceResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.executeThingService"
+    },
+    "POST /v1/things/{thingName}/services-sync": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.ThingServiceParams"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/services-sync",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingServiceSyncResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.executeThingServiceSync"
+    },
+    "POST /v1/things/{thingName}/usage": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.common.IoTRequestBody<\"json\">"
+      ],
+      "method": "POST",
+      "path": "/v1/things/{thingName}/usage",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {},
+      "result": "json",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.getThingUsageV2"
+    },
+    "POST /v1/user-privacy/management/getAgreementStatus": {
+      "body": [
+        "ref",
+        "iot.privacypolicy.network.bean.params.PrivacyCodeParams"
+      ],
+      "method": "POST",
+      "path": "/v1/user-privacy/management/getAgreementStatus",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.privacypolicy.network.bean.result.AgreementStatusListResult"
+      ],
+      "service": "app",
+      "source": "PrivacyPolicyApi.getAgreementStatus"
+    },
+    "POST /v1/user-privacy/management/updateAgreementStatus": {
+      "body": [
+        "ref",
+        "iot.privacypolicy.network.bean.params.UpdateAgreementParams"
+      ],
+      "method": "POST",
+      "path": "/v1/user-privacy/management/updateAgreementStatus",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "PrivacyPolicyApi.updateAgreementStatus"
+    },
+    "POST /v1/userTimezone/updateTimezone": {
+      "body": [
+        "ref",
+        "iot.weeklyreport.network.bean.params.WeeklyReportTimezoneParams"
+      ],
+      "method": "POST",
+      "path": "/v1/userTimezone/updateTimezone",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "WeeklyReportApi.updateWeeklyReportTimezone"
+    },
+    "POST /v1/video-sharing": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.params.CloudVideoShareParam"
+      ],
+      "method": "POST",
+      "path": "/v1/video-sharing",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.CloudVideoShareResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.createCloudVideoShareUrl"
+    },
+    "POST /v2/device/trial": {
+      "body": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.TrialParamsV2"
+      ],
+      "method": "POST",
+      "path": "/v2/device/trial",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.TrialResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.enableTrial"
+    },
+    "POST /v2/kasa-data-migrations": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.kasadatamigration.MigrationParams"
+      ],
+      "method": "POST",
+      "path": "/v2/kasa-data-migrations",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.kasadatamigration.MigrationResult"
+      ],
+      "service": "app",
+      "source": "KasaDataMigrationApi.migrationsDataForKasa"
+    },
+    "POST /v2/service/tapocare": {
+      "method": "POST",
+      "path": "/v2/service/tapocare",
+      "pathFields": [],
+      "query": {
+        "deviceTypeFilters": "string"
+      },
+      "result": [
+        "ref",
+        "libiotcloud.bean.cloudvideo.DeviceIdListResultV2"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.getSupportedDeviceIdList"
+    },
+    "POST /v2/things/other-brand/onboarding": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.aclauth.params.AuthOtherBrandOnboardingParams"
+      ],
+      "method": "POST",
+      "path": "/v2/things/other-brand/onboarding",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "app",
+      "source": "AclAuthApi.reportOtherBrandOnboarding"
+    },
+    "POST <service URL> \u00b7 getDeviceInfo": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceInfoReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.GetDeviceInfoRes"
+      ],
+      "rpcMethod": "getDeviceInfo",
+      "serverByDevice": true,
+      "service": "legacy",
+      "source": "AppServerHelper.getDeviceInfo"
+    },
+    "POST <service URL> \u00b7 passThrough": {
+      "body": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.PassthroughReq"
+      ],
+      "method": "POST",
+      "path": "/",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "com.tplinkra.tplink.appserver.internal.PassthroughRes"
+      ],
+      "rpcMethod": "passthrough",
+      "serverByDevice": true,
+      "service": "legacy",
+      "source": "AppServerHelper.passthrough"
+    },
+    "POST <service URL> \u00b7 uploadAccountAvatar": {
+      "formFile": {
+        "contentType": "image/png",
+        "filename": "avatar.png",
+        "part": "attachment"
+      },
+      "method": "POST",
+      "path": "/res/uploadAccountAvatar",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "cloud.bean.webservice.result.AccountAvatarResult"
+      ],
+      "service": "accountAvatar",
+      "source": "WebServiceV2Api.uploadAccountAvatar",
+      "unwrapCloudResult": true
+    },
+    "POST <service URL> \u00b7 uploadDeviceAvatar": {
+      "formFile": {
+        "contentType": "image/png",
+        "filename": "avatar.png",
+        "part": "attachment"
+      },
+      "method": "POST",
+      "path": "/res/uploadDeviceAvatar",
+      "pathFields": [],
+      "query": {
+        "deviceId": "string"
+      },
+      "result": [
+        "ref",
+        "cloud.bean.webservice.result.DeviceAvatarResult"
+      ],
+      "service": "deviceAvatar",
+      "source": "WebServiceV2Api.uploadDeviceAvatar",
+      "unwrapCloudResult": true
+    },
+    "POST <service URL> \u00b7 uploadDeviceConfigInfo": {
+      "body": [
+        "ref",
+        "cloud.bean.device.params.DeviceConfigInfoUploadParams"
+      ],
+      "method": "POST",
+      "path": "/res/uploadDeviceConfigInfo",
+      "pathFields": [],
+      "query": {},
+      "result": "empty",
+      "service": "deviceConfig",
+      "source": "WebServiceV2Api.uploadDeviceConfigInfo",
+      "unwrapCloudResult": true
+    },
+    "PUT /v1/lighting-effect/customized-effect": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.params.ThingLightingEffectParams"
+      ],
+      "method": "PUT",
+      "path": "/v1/lighting-effect/customized-effect",
+      "pathFields": [],
+      "query": {},
+      "result": "json",
+      "service": "app",
+      "source": "ThingApi.updateCustomizedEffect"
+    },
+    "PUT /v1/things/{thingName}/fullView": {
+      "formFile": {
+        "filename": "panorama.jpg",
+        "part": "file"
+      },
+      "method": "PUT",
+      "path": "/v1/things/{thingName}/fullView",
+      "pathFields": [
+        "thingName"
+      ],
+      "query": {
+        "angle": "integer"
+      },
+      "queryRequired": [
+        "angle"
+      ],
+      "result": "empty",
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.uploadPanoramaView"
+    },
+    "PUT /v1/things/{thingName}/rules/{ruleId}/type/dynamicLightEffect": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.common.ThingRuleLightEffect"
+      ],
+      "method": "PUT",
+      "path": "/v1/things/{thingName}/rules/{ruleId}/type/dynamicLightEffect",
+      "pathFields": [
+        "thingName",
+        "ruleId"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingRuleUpdateResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.updateLightEffectRule"
+    },
+    "PUT /v1/things/{thingName}/rules/{ruleId}/type/guardMode": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.common.ThingRuleGuardMode"
+      ],
+      "method": "PUT",
+      "path": "/v1/things/{thingName}/rules/{ruleId}/type/guardMode",
+      "pathFields": [
+        "thingName",
+        "ruleId"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingRuleUpdateResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.updateGuardModeRule"
+    },
+    "PUT /v1/things/{thingName}/rules/{ruleId}/type/musicRhythmMode": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.common.ThingRuleMusicRhythmMode"
+      ],
+      "method": "PUT",
+      "path": "/v1/things/{thingName}/rules/{ruleId}/type/musicRhythmMode",
+      "pathFields": [
+        "thingName",
+        "ruleId"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingRuleUpdateResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.updateMusicRhythmMode"
+    },
+    "PUT /v1/things/{thingName}/rules/{ruleId}/type/smartControlSchedule": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.thing.result.EditSchedule"
+      ],
+      "method": "PUT",
+      "path": "/v1/things/{thingName}/rules/{ruleId}/type/smartControlSchedule",
+      "pathFields": [
+        "thingName",
+        "ruleId"
+      ],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.thing.result.ThingRuleUpdateResult"
+      ],
+      "serverByThing": true,
+      "service": "app",
+      "source": "ThingApi.updateSmartControlScheduleRule"
+    },
+    "PUT /v1/video-sharing/password": {
+      "body": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.params.ModifySharePasswordParam"
+      ],
+      "method": "PUT",
+      "path": "/v1/video-sharing/password",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.cloudvideo.result.ModifyShareCodeResult"
+      ],
+      "service": "app",
+      "source": "CloudVideoApiV2.changeCloudVideoSharePassword"
+    },
+    "PUT /v2/auth/acl": {
+      "method": "PUT",
+      "path": "/v2/auth/acl",
+      "pathFields": [],
+      "query": {},
+      "result": [
+        "ref",
+        "iot.cloud.bean.aclauth.result.AclAuthResult"
+      ],
+      "service": "app",
+      "source": "AclAuthApi.aclAuth"
+    }
+  }
+}
