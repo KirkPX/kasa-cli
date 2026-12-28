@@ -4,7 +4,7 @@ import { gzipSync } from "node:zlib";
 import { z } from "zod";
 import { getCredentialStore } from "../../auth.js";
 import type { AppSigning } from "../../client-cloud.js";
-import { catalog, prepareCloudRequest, readCloudResult, type CloudContract } from "../../cloud-contract.js";
+import { loadCatalog, prepareCloudRequest, readCloudResult, type CloudCatalog, type CloudContract } from "../../cloud-contract.js";
 import { resolveConfig } from "../../config.js";
 import { ConfigError, UsageError } from "../../errors.js";
 import { abortOutcome, assertWritable, confirmDestructive, dryRunSummary, printDryRun, type GuardOptions } from "../guardrails.js";
@@ -61,14 +61,14 @@ async function encodeFile(file: string, form: NonNullable<CloudContract["formFil
   }
 }
 
-function contractFor(operation?: string): CloudContract {
+function contractFor(catalog: CloudCatalog, operation?: string): CloudContract {
   if (!operation || !Object.hasOwn(catalog.routes, operation)) {
     throw new UsageError("Choose an app operation from `kasa app-call list`.");
   }
   return catalog.routes[operation]!;
 }
 
-function describe(route: CloudContract) {
+function describe(catalog: CloudCatalog, route: CloudContract) {
   const models: Record<string, unknown> = Object.create(null);
   function add(shape: unknown) {
     if (!Array.isArray(shape)) return;
@@ -119,12 +119,13 @@ export async function appCall(action: string, operation: string | undefined, opt
     if (opts.data !== undefined || opts.dataFile !== undefined || opts.saveAs || opts.file || opts.dryRun || opts.yes) {
       throw new UsageError("List and describe only show app contracts.");
     }
+    const catalog = await loadCatalog();
     if (action === "list") {
       if (operation) throw new UsageError("List takes no app operation.");
       const routes = Object.keys(catalog.routes);
       r.result(routes, routes.join("\n"));
     } else {
-      const description = describe(contractFor(operation));
+      const description = describe(catalog, contractFor(catalog, operation));
       r.result(description, JSON.stringify(description, null, 2));
     }
     return;
@@ -169,7 +170,7 @@ export async function appCall(action: string, operation: string | undefined, opt
     return;
   }
 
-  const contract = contractFor(operation);
+  const contract = contractFor(await loadCatalog(), operation);
   const saveAs = opts.saveAs;
   if (saveAs !== undefined && !stashName.test(saveAs)) throw new UsageError("Enter a short name for the saved app reply.");
   const changes = contract.method !== "GET" || saveAs !== undefined;

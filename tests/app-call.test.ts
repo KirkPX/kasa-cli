@@ -1,11 +1,24 @@
 import { createHash, createHmac } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { afterEach, expect, it, vi } from "vitest";
-import { catalog, type CloudContract } from "../src/cloud-contract.js";
+import { loadCatalog, type CloudContract } from "../src/cloud-contract.js";
 import { appCall } from "../src/cli/commands/app-call.js";
+
+const catalog = await loadCatalog();
+
+it("keeps the cloud catalog out of the eager entry and app-call command chunks", () => {
+  const dist = resolve(import.meta.dirname ?? ".", "../dist");
+  const files = readdirSync(dist).filter((f) => f.endsWith(".js"));
+  const eager = files.filter((f) => f === "index.js" || f.startsWith("app-call-"));
+  expect(eager.length).toBeGreaterThanOrEqual(2);
+  for (const file of eager) {
+    expect(readFileSync(join(dist, file), "utf-8")).not.toContain("AccountV2Api.getAccountInfo");
+  }
+});
 
 const base = "http://127.0.0.1:9";
 const options = { baseUrl: base, json: true, yes: true };

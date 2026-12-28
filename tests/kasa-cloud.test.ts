@@ -97,7 +97,9 @@ describe("Kasa cloud protocol", () => {
       trace.push(url.pathname);
       const signed = (result: unknown, error_code = 0) => Response.json({ error_code, result });
       if (url.pathname.endsWith("getAccountStatusAndUrl")) return signed({ appServerUrl: base });
-      if (url.pathname.endsWith("/getAccountInfo")) return signed(undefined, -20651);
+      if (url.pathname.endsWith("/getAccountInfo")) {
+        return url.searchParams.get("token") === "access-1" ? signed(undefined, -20651) : signed({});
+      }
       if (url.pathname === "/") return signed(undefined, -20655);
       expect(url.pathname).toBe("/api/v2/account/login");
       expect(JSON.parse(String(init.body))).toMatchObject({ refreshTokenNeeded: true });
@@ -109,8 +111,14 @@ describe("Kasa cloud protocol", () => {
     }));
     expect((await makeClient().login({ email, password })).token).toBe("access-1");
     trace.length = 0;
-    expect((await makeClient().login({ email, password })).token).toBe("access-2");
-    expect(trace).toEqual(["/api/v2/account/getAccountInfo", "/", "/api/v2/account/getAccountStatusAndUrl", "/api/v2/account/login"]);
+    expect((await makeClient().verifyAccount({ email, password })).token).toBe("access-2");
+    expect(trace).toEqual([
+      "/api/v2/account/getAccountInfo",
+      "/",
+      "/api/v2/account/getAccountStatusAndUrl",
+      "/api/v2/account/login",
+      "/api/v2/account/getAccountInfo",
+    ]);
     expect(record).toContain("refresh-2");
   });
 
@@ -248,5 +256,43 @@ describe("Kasa cloud protocol", () => {
     const client = new CloudClient({ baseUrl: base }, { access: "fixture", signing: "secret" });
     await expect(client.login({ email, password })).rejects.toThrow("Try again in 120 seconds");
     expect(logins).toBe(1);
+  });
+
+  it("trusts a non-expired saved session without probing getAccountInfo and still refreshes once on rejection", async () => {
+    let record: string | null = null;
+    const sessions = { read: () => record, save: (value: string) => { record = value; } };
+    const makeClient = () => new CloudClient({ baseUrl: base, sessions }, { access: "fixture", signing: "secret" });
+    const trace: string[] = [];
+    let rejectFirst = false;
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => {
+      const url = new URL(input);
+      trace.push(url.pathname);
+      const signed = (result: unknown, error_code = 0) => Response.json({ error_code, result });
+      if (url.pathname.endsWith("/getAccountStatusAndUrl")) return signed({ appServerUrl: base });
+      if (url.pathname.endsWith("/login")) {
+        return signed({ token: "access-1", expiresIn: 3600, refreshToken: "refresh-1", refreshExpiresIn: 7200 });
+      }
+      if (url.pathname === "/") {
+        return signed({ token: "access-2", expiresIn: 3600, refreshToken: "refresh-2", refreshExpiresIn: 7200 });
+      }
+      if (url.pathname.endsWith("/getDeviceList")) {
+        if (rejectFirst && url.searchParams.get("token") === "access-1") return signed(undefined, -20651);
+        return signed({ deviceList: [] });
+      }
+      return signed({});
+    }));
+
+    await makeClient().login({ email, password });
+    trace.length = 0;
+
+    // Non-expired saved session: zero getAccountInfo probes, zero logins.
+    expect(await makeClient().devices({ email, password })).toEqual([]);
+    expect(trace).toEqual(["/api/v2/common/getDeviceList"]);
+
+    // Rejected trusted session: still gets exactly one refresh and one retry, zero logins.
+    trace.length = 0;
+    rejectFirst = true;
+    expect(await makeClient().devices({ email, password })).toEqual([]);
+    expect(trace).toEqual(["/api/v2/common/getDeviceList", "/", "/api/v2/common/getDeviceList"]);
   });
 });

@@ -237,20 +237,23 @@ export class CloudClient {
       this.terminal = cached.terminal;
       if (!force) {
         if (canRenew(cached.expiresAt)) {
-          try {
-            await this.request(cached.server, "/api/v2/account/getAccountInfo",
-              { cloudUserName: account.email, supportBindAccount: false }, cached.token, cached);
-            this.options.onSession?.("reused");
-            return cached;
-          } catch (error) {
-            if (!sessionRejected(error)) throw error;
-          }
+          this.options.onSession?.("reused");
+          return cached;
         }
         const renewed = await this.refresh(cached);
         if (renewed) return renewed;
       }
     }
     return this.signIn(account, identity, verification);
+  }
+
+  /** Confirm that the active session is still accepted by TP-Link, renewing once if rejected. */
+  async verifyAccount(account: KasaAccount, verification?: Verification): Promise<CloudSession> {
+    const session = await this.login(account, verification);
+    await this.authorized(session, (used, active) =>
+      this.request(used.server, "/api/v2/account/getAccountInfo",
+        { cloudUserName: account.email, supportBindAccount: false }, used.token, active));
+    return this.active ? this.publicSession(this.active) : session;
   }
 
   private readSession(identity: string): ActiveSession | undefined {

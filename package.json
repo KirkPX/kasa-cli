@@ -1,8 +1,8 @@
 {
   "name": "kasa-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Set up TP-Link Kasa plugs and list cloud devices",
+  "description": "Control, diagnose and set up TP-Link Kasa plugs and switches, locally or through the cloud",
   "type": "module",
   "repository": {
     "type": "git",

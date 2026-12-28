@@ -90,6 +90,17 @@ describe("built binary smoke test", () => {
     expect(JSON.parse(stdout)).toMatchObject({ authenticated: false });
   });
 
+  it("auth rejects a plain non-JSON string for --api-key without corrupting credentials", async () => {
+    const file = path.join(tempDir(), "credentials.json");
+    const env = { KASA_CLI_CREDENTIAL_STORE: "file", KASA_CLI_CREDENTIALS_FILE: file };
+    const failed = await run(["auth", "--login", "--api-key", "not-an-account-json"], { env });
+    expect(failed.code).toBe(1);
+    expect(failed.stdout).toBe("");
+    expect(JSON.parse(failed.stderr)).toMatchObject({ error: true });
+    const status = await run(["auth"], { env });
+    expect(JSON.parse(status.stdout)).toMatchObject({ authenticated: false });
+  });
+
   it("login takes no site or key argument", async () => {
     const { stdout } = await run(["login", "--help"]);
     expect(stdout).toContain("--paste");
@@ -343,7 +354,8 @@ it("shares saved sign-ins across commands, refreshes once, and clears them on lo
           result = { token, refreshToken: refresh, refreshExpiresIn: 3600 };
           break;
         case "/api/v2/common/getDeviceList":
-          if (url.searchParams.get("token") !== token || expired) problems.push("used a stale token for a device request");
+          if (unavailable) { response.statusCode = 503; break; }
+          if (expired || url.searchParams.get("token") !== token) { error_code = -20651; break; }
           if (request.headers.cookie !== "cloud-fixture=cookie-fixture") problems.push("wrong device list session cookie");
           result = { deviceList: [] };
           break;
@@ -389,6 +401,8 @@ it("shares saved sign-ins across commands, refreshes once, and clears them on lo
     }
     expect(trace.filter((route) => route === "/api/v2/account/login")).toHaveLength(1);
     expect(trace.filter((route) => route === "/")).toHaveLength(0);
+    // Only `whoami` probes getAccountInfo; `cloud` and `doctor` trust the non-expired saved session.
+    expect(trace.filter((route) => route === "/api/v2/account/getAccountInfo")).toHaveLength(1);
 
     unavailable = true;
     expect((await run(["cloud"], { env })).code).toBe(1);

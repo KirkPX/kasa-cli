@@ -76,7 +76,8 @@ describe("the credentials file", () => {
       KASA_CLI_CREDENTIALS_FILE: file,
       KASA_CLI_CONFIG_FILE: join(scratch(), "config.json"),
     };
-    const failed = await exec(process.execPath, [dist, "--json", "auth", "--login", "--api-key", "k"], { env }).catch(
+    const validAccount = JSON.stringify({ email: "tester@example.test", password: "fixture-password" });
+    const failed = await exec(process.execPath, [dist, "--json", "auth", "--login", "--api-key", validAccount], { env }).catch(
       (e: { stderr: string }) => e
     );
     expect(JSON.parse((failed as { stderr: string }).stderr).message).toContain("credentials file is damaged");

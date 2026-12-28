@@ -3,6 +3,7 @@
 
 import pc from "picocolors";
 import { clearCloudSession, getCredentialStore, getCredentialStoreInfo, storeLabel, withCloudSessionLock } from "../../auth.js";
+import { accountSchema } from "../../client-cloud.js";
 import { resolveConfig } from "../../config.js";
 import { UsageError } from "../../errors.js";
 import { reporter } from "../output.js";
@@ -28,13 +29,23 @@ export async function authCommand(opts: AuthOpts): Promise<void> {
 }
 
 async function authLogin(opts: AuthOpts): Promise<void> {
-  const apiKey = opts.apiKey || process.env.KASA_API_KEY;
-  if (!apiKey) {
+  const raw = opts.apiKey || process.env.KASA_API_KEY;
+  if (!raw) {
     throw new UsageError(
-      "No API key given.",
-      "Run `kasa login`, or pass --api-key for automation."
+      "No account credentials given.",
+      "Run `kasa login`, or pass --api-key with JSON containing email and password."
     );
   }
+  let parsed: unknown;
+  try { parsed = JSON.parse(raw); } catch { /* validated below without echoing input */ }
+  const valid = accountSchema.safeParse(parsed);
+  if (!valid.success) {
+    throw new UsageError(
+      "Invalid account credentials: expected JSON with email and password.",
+      "Run `kasa login` (or `kasa login --paste`), or set KASA_EMAIL and KASA_PASSWORD."
+    );
+  }
+  const apiKey = JSON.stringify(valid.data);
   const { account } = resolveConfig({ account: opts.account });
   const store = getCredentialStore();
   const savedTo = await withCloudSessionLock(account, async () => {
@@ -47,8 +58,8 @@ async function authLogin(opts: AuthOpts): Promise<void> {
   if (!store.persistent) {
     r.warn(
       pc.yellow(
-        "Warning: this key will NOT persist after the process exits. " +
-          "Use KASA_API_KEY for automation."
+        "Warning: these credentials will NOT persist after the process exits. " +
+          "Use KASA_EMAIL and KASA_PASSWORD for automation."
       )
     );
   }
