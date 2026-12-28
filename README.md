@@ -217,7 +217,7 @@ briefly when `--wait` is omitted. If the hotspot appears, it finishes setup and 
 whether the plug came back. The command observes `--read-only` and can preview with
 `--dry-run`. It refuses a non-interactive write unless you pass `--yes`.
 
-[home-cli](https://github.com/KirkPX/home-cli) can ask for one repair with
+Another program can ask for one repair with
 `--repair-action setup`, `--repair-action turn-on`, or `--repair-action power-cycle`.
 For a power repair, select the device that controls power. A failed local login or
 unknown relay state stops the power repair.

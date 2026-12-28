@@ -33,7 +33,7 @@ const target: DoctorOptions = { device: plug.mac, address: plug.address, ssid, m
 function find(out: Awaited<ReturnType<typeof diagnoseHouse>>, id: string) {
   return out.findings.find((f) => f.id === `kasa.${id}`);
 }
-describe("Kasa home doctor", () => {
+describe("Kasa doctor report", () => {
   it("joins cloud and local answers by MAC, without guessing a last-seen time", async () => {
     const io = fake();
     const out = await diagnoseHouse(stored, {}, io);

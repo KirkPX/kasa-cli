@@ -452,7 +452,7 @@ describe("guarded setup", () => {
   });
 });
 
-describe("home doctor command contract", () => {
+describe("doctor report contract", () => {
   it("prints one report for a dry-run on a fictional offline plug", async () => {
     const hook = path.join(tempDir(), "fake-discovery.mjs");
     writeFileSync(hook, `
