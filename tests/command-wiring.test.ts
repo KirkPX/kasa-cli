@@ -96,4 +96,23 @@ describe("command wiring", () => {
     // between `cli --json sub` and `cli sub --json`.
     expect(shadowed).toEqual([]);
   });
+
+  it("every command and subcommand listed in help has a description", () => {
+    const missing: string[] = [];
+    const check = (label: string, helpText: string) => {
+      const section = helpText.split(/^Commands:$/m)[1];
+      if (!section) return;
+      for (const line of section.split("\n")) {
+        const m = line.match(/^\s{2}(\S+)(.*)$/);
+        if (!m || m[1] === "help") continue;
+        // A description sits after two or more spaces following the usage column.
+        if (!/\s{2,}\S/.test(m[2]!)) missing.push(`${label} ${m[1]}`.trim());
+      }
+    };
+    check("", root);
+    for (const p of pages) {
+      if (!p.sub) check(p.group, p.text);
+    }
+    expect(missing).toEqual([]);
+  });
 });

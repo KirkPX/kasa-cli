@@ -8,6 +8,6 @@ export async function whoamiCommand(
   const r = reporter(opts);
   const config = resolveConfig(opts);
   const account = readAccount(config);
-  await cloud(config, r).login(account);
+  await cloud(config, r).verifyAccount(account);
   r.result({ account: config.account, email: account.email }, `Signed in as ${account.email}.`);
 }

@@ -29,7 +29,7 @@ export async function loginCommand(opts: LoginOpts = {}): Promise<void> {
       // Start a fresh sign-in if the saved credentials are incomplete.
     }
     if (saved) {
-      await cloud(cfg, r).login(saved);
+      await cloud(cfg, r).verifyAccount(saved);
       r.result({ loggedIn: true, account: cfg.account, changed: false },
         `Already signed in as ${saved.email}. Use kasa login --force to sign in again.`);
       return;

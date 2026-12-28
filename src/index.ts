@@ -1,7 +1,10 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { Command, Option } from "commander";
 import { parseCount } from "./cli/parse.js";
 import { UsageError } from "./errors.js";
+
+const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 // Exit cleanly when the reader closes the pipe early (`kasa doctor | head -1`).
 // Without this, the next write raises an uncaught EPIPE, and the CLI dies with a
@@ -35,7 +38,7 @@ program.configureOutput({
 program
   .name("kasa")
   .description("Set up TP-Link Kasa plugs and list cloud devices")
-  .version("0.1.0")
+  .version(version)
   .option("--json", "emit machine-readable JSON")
   .option("--read-only", "refuse any command that would change remote data")
   .option("--verbose", "emit diagnostic details");
@@ -419,15 +422,23 @@ for (const kind of ["on", "off", "presets-set"] as const) {
 
 const rooms = program.command("rooms").description("Manage rooms and device placement");
 rooms.command("list")
+  .description("List rooms in TP-Link cloud")
   .option("--home <id-or-name>", "Show rooms in one home")
   .option("--account <name>", "Use a specific stored account")
   .action(async (opts) => {
     const { roomsCommand } = await import("./cli/commands/rooms.js");
     await roomsCommand({ kind: "list" }, { ...program.opts(), ...opts });
   });
+const roomDescriptions = {
+  create: "Create a room in TP-Link cloud",
+  rename: "Rename a room in TP-Link cloud",
+  move: "Move a device to another room",
+  delete: "Delete a room in TP-Link cloud",
+} as const;
 for (const kind of ["create", "rename", "move", "delete"] as const) {
   const extra = kind === "rename" ? " <name>" : kind === "move" ? " <device>" : "";
   const cmd = rooms.command(`${kind} <room>${extra}`)
+    .description(roomDescriptions[kind])
     .option("--home <id-or-name>", "Choose a home")
     .option("--account <name>", "Use a specific stored account")
     .option("--dry-run", "Preview the cloud change")

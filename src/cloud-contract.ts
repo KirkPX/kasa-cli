@@ -1,5 +1,4 @@
 import { z } from "zod";
-import data from "./cloud-catalog.json" with { type: "json" };
 import type { AppService, AppSigning } from "./client-cloud.js";
 import { type QueryParams, type RequestMethod } from "./client.js";
 import { ConfigError, UsageError, safeErrorMessage } from "./errors.js";
@@ -31,7 +30,17 @@ export type CloudContract = {
   rpcMethod?: string;
   serverByDevice?: true;
 };
-export const catalog = data as unknown as { routes: Record<string, CloudContract>; models: Record<string, Model> };
+export type CloudCatalog = { routes: Record<string, CloudContract>; models: Record<string, Model> };
+let loadedCatalog: CloudCatalog | undefined;
+
+/** Load the generated TP-Link app catalog only when an `app-call` operation needs it. */
+export async function loadCatalog(): Promise<CloudCatalog> {
+  if (!loadedCatalog) {
+    loadedCatalog = (await import("./cloud-catalog.json", { with: { type: "json" } }))
+      .default as unknown as CloudCatalog;
+  }
+  return loadedCatalog;
+}
 
 const shapeCache = new Map<string, z.ZodType>();
 function shapeSchema(shape: Shape, request: boolean): z.ZodType {
@@ -52,7 +61,8 @@ function shapeSchema(shape: Shape, request: boolean): z.ZodType {
   const key = `${request ? "request" : "response"}:${id}`;
   const known = shapeCache.get(key);
   if (known) return known;
-  const model = Object.hasOwn(catalog.models, id) ? catalog.models[id] : undefined;
+  const models = loadedCatalog?.models;
+  const model = models && Object.hasOwn(models, id) ? models[id] : undefined;
   if (!model) throw new ConfigError("The app contract names an unknown data model.");
   const schema: z.ZodType = Array.isArray(model)
     ? z.enum(model.slice(1))
