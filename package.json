@@ -1,6 +1,6 @@
 {
   "name": "kasa-cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Control, diagnose and set up TP-Link Kasa plugs and switches, locally or through the cloud",
   "type": "module",
@@ -36,8 +36,8 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "dependencies": {
-    "@napi-rs/keyring": "^2.1.2",
-    "@noble/curves": "1.9.7",
+    "@napi-rs/keyring": "^2.1.3",
+    "@noble/curves": "1.9.8",
     "commander": "^15.1.0",
     "picocolors": "^1.1.1",
     "zod": "^4.6.7"
@@ -45,9 +45,9 @@
   "devDependencies": {
     "@types/node": "^22.20.5",
     "tsup": "^9.0.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.0"
   },
   "overrides": {
