@@ -24,7 +24,9 @@ export type AuthOpts = {
 export async function authCommand(opts: AuthOpts): Promise<void> {
   if (opts.status) return authStatus(opts);
   if (opts.logout) return authLogout(opts);
-  if (opts.login || opts.apiKey) return authLogin(opts);
+  if (opts.login || opts.apiKey) {
+    return authLogin(opts.apiKey === "-" ? { ...opts, apiKey: await readKeyFromStdin() } : opts);
+  }
   return authStatus(opts);
 }
 
@@ -33,7 +35,7 @@ async function authLogin(opts: AuthOpts): Promise<void> {
   if (!raw) {
     throw new UsageError(
       "No account credentials given.",
-      "Run `kasa login`, or pass --api-key with JSON containing email and password."
+      "Run `kasa login`, or pipe JSON with email and password into `kasa auth --login --api-key -`."
     );
   }
   let parsed: unknown;
@@ -67,6 +69,22 @@ async function authLogin(opts: AuthOpts): Promise<void> {
     { saved: true, account, credentialStore: savedTo, persistent: store.persistent },
     `Saved credential for account "${account}" in your ${storeLabel(savedTo)}.`
   );
+}
+
+/** `--api-key -` keeps the key out of shell history and the process list. */
+async function readKeyFromStdin(stdin: NodeJS.ReadStream = process.stdin): Promise<string> {
+  if (stdin.isTTY) {
+    throw new UsageError(
+      "--api-key - reads the key from standard input, but nothing is piped in.",
+      "Pipe the key in, or run `kasa login`, which asks for it without showing it."
+    );
+  }
+  let text = "";
+  stdin.setEncoding("utf-8");
+  for await (const chunk of stdin) text += chunk;
+  const key = text.trim();
+  if (!key) throw new UsageError("--api-key - read nothing from standard input.");
+  return key;
 }
 
 async function authLogout(opts: AuthOpts): Promise<void> {
