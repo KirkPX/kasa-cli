@@ -24,10 +24,7 @@ A covered row has a documented command and a passing local or cloud test
 with simulated responses. Live proof applies to the listed method or route
 on the tested firmware or account. It does not imply every option or model
 passed. Review the sources before adding a command for a previously unseen
-model. The method names and source references can be extracted again with
-`python3 scripts/inventory.py <python-kasa-checkout> <jadx-sources>`.
-Regenerate the app request definitions with
-`python3 scripts/cloud_contracts.py <jadx-sources> --coverage docs/coverage.md --out src/cloud-catalog.json`.
+model.
 See [Device features](device-features.md#run-an-android-app-request) for the
 command format. Each new request has a simulated test for its destination,
 request fields, reply and confirmation rules.
